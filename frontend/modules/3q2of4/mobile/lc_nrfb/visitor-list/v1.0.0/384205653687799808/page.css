@@ -1,0 +1,184 @@
+
+/* ===== 游客端移动端列表页（vmlm- 前缀，防与门户壳样式冲突） ===== */
+.vmlm-page[data-v-d3e123e7] {
+  min-height: 100%;
+  background: #f0f5fa;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  padding-bottom: 12px;
+}
+/* 栏目横滑条 */
+.vmlm-cats[data-v-d3e123e7] {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.vmlm-cats[data-v-d3e123e7]::-webkit-scrollbar {
+  display: none;
+}
+.vmlm-cat[data-v-d3e123e7] {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: #4a5a6a;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(10, 30, 60, 0.06);
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.vmlm-cat-active[data-v-d3e123e7] {
+  background: linear-gradient(135deg, #1a3a6c, #2d5fa8);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(45, 95, 168, 0.35);
+}
+.vmlm-cat-count[data-v-d3e123e7] {
+  font-size: 11px;
+  opacity: 0.75;
+}
+/* 搜索框 */
+.vmlm-body[data-v-d3e123e7] {
+  padding: 8px 12px 0;
+}
+.vmlm-page[data-v-d3e123e7] .van-search {
+  background: transparent;
+  padding: 8px 12px 0;
+}
+.vmlm-page[data-v-d3e123e7] .van-search__content {
+  background: #fff;
+  border-radius: 20px;
+}
+/* 卡片条目：左图右文 */
+.vmlm-item[data-v-d3e123e7] {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 16px rgba(10, 30, 60, 0.07);
+  cursor: pointer;
+  transition: transform 0.2s;
+  overflow: hidden;
+}
+.vmlm-item[data-v-d3e123e7]:active {
+  transform: scale(0.985);
+}
+.vmlm-thumb[data-v-d3e123e7] {
+  width: 100px;
+  height: 72px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+.vmlm-thumb img[data-v-d3e123e7] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vmlm-thumb-date[data-v-d3e123e7] {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3a6c, #2d5fa8);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.vmlm-thumb-date i[data-v-d3e123e7] {
+  font-size: 15px;
+  opacity: 0.85;
+}
+.vmlm-thumb-ph[data-v-d3e123e7] {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 22px;
+}
+.vmlm-thumb-tag[data-v-d3e123e7] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 0 0 8px 0;
+  background: rgba(26, 58, 108, 0.75);
+  color: #fff;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vmlm-main[data-v-d3e123e7] {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.vmlm-title[data-v-d3e123e7] {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3a4a;
+  line-height: 1.4;
+  /* 单行展示，超出省略号 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vmlm-summary[data-v-d3e123e7] {
+  margin: 0;
+  font-size: 12px;
+  color: #8a9aa8;
+  line-height: 1.5;
+  /* 单行展示，超出省略号 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 整体单行展示，超出省略号 */
+.vmlm-meta[data-v-d3e123e7] {
+  display: block;
+  margin-top: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vmlm-meta-item[data-v-d3e123e7] {
+  font-size: 11px;
+  color: #a0aab4;
+  margin-right: 10px;
+}
+/* 空态 */
+.vmlm-empty[data-v-d3e123e7] {
+  padding: 46px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #9db4c8;
+}
+.vmlm-empty i[data-v-d3e123e7] {
+  font-size: 34px;
+}
+.vmlm-empty p[data-v-d3e123e7] {
+  margin: 0;
+  font-size: 14px;
+  color: #7a8a9a;
+}

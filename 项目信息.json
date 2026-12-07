@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.1",
+  "systemName": "企业网络培训平台",
+  "systemKey": "3q2of4",
+  "appId": "382040286827778048",
+  "projectName": "企业网络培训平台",
+  "projectUrl": "https://gitee.com/ccunc-hdd/3q2of4",
+  "repoUrl": "https://gitee.com/ccunc-hdd/3q2of4.git",
+  "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceProjectUrl": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceBranch": "dev",
+  "defaultBranch": "master",
+  "branch": "master",
+  "projectFolder": "3q2of4",
+  "version": "1.0.0",
+  "releaseTime": "2026-12-07 14:57:37",
+  "provider": "北京苏柏亚科技有限公司",
+  "industry": "工业制造",
+  "summary": "AI 企业网络培训平台：课程、计划、在线学习与培训档案共用一套课程与一套学时口径，支持多厂区复制。",
+  "description": "AI 企业网络培训平台：面向集团多厂区企业，覆盖课程资源、培训计划、学习中心、培训档案 4 个业务子系统与 1 个页面型统计分析子系统，13 个模块、63 个页面把建课、编计划、圈名单、在线学习、防挂机校验、一人一档与完成率学时串成一条到人的链；学时只认校验通过的有效播放，归档只增补不覆盖；8 个智能体伴随页面做编排建议、名单核对与学时问答，只读不写、人工确认。基于慧点点底座与 DSH/OCTOP，零代码可配置。本仓库只含应用包，需与 ccunc-hdd/AIcode 的 dev 分支合并运行。",
+  "credentials": {
+    "sanitized": true,
+    "report": "凭证清理报告.json",
+    "placeholders": {
+      "apiKey": "MOCK_API_KEY_PLACEHOLDER",
+      "dbPassword": "MOCK_DB_PASSWORD_PLACEHOLDER",
+      "shareToken": "MOCK_SHARE_TOKEN_PLACEHOLDER",
+      "userPassword": "MOCK_USER_PASSWORD_PLACEHOLDER",
+      "initPassword": "MOCK_INIT_PASSWORD_PLACEHOLDER",
+      "mcpSecret": "MOCK_MCP_SECRET_PLACEHOLDER",
+      "smsAccount": "MOCK_SMS_ACCOUNT",
+      "smsPassword": "MOCK_SMS_PASSWORD",
+      "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
+    },
+    "note": "MOCK_* 均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+  },
+  "database": {
+    "file": "database/3q2of4.sql",
+    "databaseName": "db_3q2of4",
+    "charset": "utf8mb4"
+  },
+  "frontend": {
+    "modules": "frontend/modules/3q2of4",
+    "landing": "frontend/landing/3q2of4"
+  },
+  "urls": {
+    "company": "http://www.ccunc.com/",
+    "project": "https://gitee.com/ccunc-hdd/3q2of4",
+    "landingPc": "http://119.45.33.81/libs/3q2of4/index.html",
+    "landingMobile": "http://119.45.33.81/libs/3q2of4/index_m.html",
+    "appMarket": "http://119.45.33.81/app/kxltki/portal/dynamic/lc_yysc/visitor-yysc",
+    "suiteMarket": "http://119.45.33.81/app/kxltki/portal/dynamic/lc_tjsc/visitor-tjsc",
+    "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+    "repo": "https://gitee.com/ccunc-hdd/3q2of4.git"
+  },
+  "deployment": {
+    "requires": [
+      "AIcode 开源平台 dev 分支源码",
+      "本应用项目 3q2of4"
+    ],
+    "mergeCommand": "git checkout dev && git remote add app https://gitee.com/ccunc-hdd/3q2of4.git && git fetch app && git read-tree --prefix=3q2of4/ -u app/master",
+    "importCommand": "mysql -u root -p db_3q2of4 < 3q2of4/database/3q2of4.sql",
+    "frontendCopy": "cp -r 3q2of4/frontend/modules/3q2of4 huidiandian-ui/public/modules/"
+  }
+}

@@ -1,0 +1,41 @@
+
+.cp-desk[data-v-34a50dbe] { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #f5f8fc;
+}
+.cp-head[data-v-34a50dbe] { padding: 14px 18px 10px; background: linear-gradient(120deg, #10367a, #1c58b8 70%, #2a76d2); color: #fff;
+}
+.cp-head__title[data-v-34a50dbe] { margin: 0 0 4px; font-size: 18px; font-weight: 700;
+}
+.cp-head__sub[data-v-34a50dbe] { margin: 0; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, .82);
+}
+.cp-head__meta[data-v-34a50dbe] { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;
+}
+.cp-chip[data-v-34a50dbe] { padding: 2px 10px; border-radius: 10px; background: rgba(255, 255, 255, .16); font-size: 12px;
+}
+.cp-grid[data-v-34a50dbe] { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(420px, auto); gap: 12px; padding: 12px;
+}
+.cp-panel[data-v-34a50dbe] { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid #e3ecf7; border-radius: 10px; background: #fff;
+}
+.cp-panel__head[data-v-34a50dbe] { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #eef3fa;
+}
+.cp-panel__name[data-v-34a50dbe] { font-size: 13px; font-weight: 600; color: #1c3352;
+}
+.cp-panel__tag[data-v-34a50dbe] { padding: 1px 8px; border-radius: 8px; font-size: 11px; background: #eef3fa; color: #6b7c93;
+}
+.cp-panel__tag.is-OK[data-v-34a50dbe] { background: #e8f7ee; color: #1f9254;
+}
+.cp-panel__tag.is-FAIL[data-v-34a50dbe], .cp-panel__tag.is-MISS[data-v-34a50dbe] { background: #fdecec; color: #c0392b;
+}
+.cp-chart[data-v-34a50dbe] { height: 300px;
+}
+.cp-x6[data-v-34a50dbe], .cp-host[data-v-34a50dbe] { padding: 6px 8px; min-height: 320px; position: relative; z-index: 1;
+}
+.cp-panel__foot[data-v-34a50dbe] { display: flex; align-items: center; gap: 8px; padding: 6px 12px 10px;
+}
+.cp-note[data-v-34a50dbe] { font-size: 12px; color: #6b7c93;
+}
+.cp-empty[data-v-34a50dbe] { padding: 40px 0; text-align: center; color: #98a6b8; font-size: 13px;
+}
+.cp-foot[data-v-34a50dbe] { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid #e3ecf7; background: #fff; font-size: 12px; color: #6b7c93;
+}
+.cp-foot__err[data-v-34a50dbe] { color: #c0392b;
+}

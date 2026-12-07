@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<script>
+(function () {
+  try {
+    var q = location.search || "";
+    if (/[?&](pc|desktop)=1(&|$)/.test(q)) return;
+    var ua = navigator.userAgent || "", uad = navigator.userAgentData, mobile = false;
+    if (uad && uad.mobile === true) mobile = true;
+    if (!mobile && /Android|iPhone|iPod|iPad|Windows Phone|IEMobile|Opera Mini|HarmonyOS/i.test(ua)) mobile = true;
+    if (!mobile && /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) mobile = true;
+    if (!mobile && window.matchMedia) {
+      var coarse = matchMedia("(hover:none) and (pointer:coarse)").matches;
+      if (coarse && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820) mobile = true;
+    }
+    if (mobile) location.replace(encodeURI("index_m.html") + q);
+  } catch (e) {}
+})();
+</script>
+<title>AI + 安全培训档案系统 · 慧点点</title>
+<meta name="keywords" content="安全生产培训,培训档案,一人一档,年度归档,完成率,学时达标">
+<meta name="description" content="一份档案跟着人走：建档、补缺、归档、只增补；归档前先预演影响面，例会上完成率与学时达标率同一口径。">
+<style>
+/* 慧点点 · 子系统宣传落地页公共样式（tools/build_landing.py 内联使用）
+   基线：《慧点点/10-3宣传落地页开发skill.md》2026-11-28 新版——
+   §2.2.1 72px 透明导航 + 6fr/6fr HERO + .mock-window 白窗；
+   §2.2.3 类图片组件（零图片资产，全部 DOM + CSS）；
+   §2.2.4 演示台（浅色段 + 浏览器框架 + 一屏假后台 + 进度条）；
+   §2.4 页脚四列 + 备案行。
+   全页零图片标签、零外链资源；PC 与手机共用，1100 / 900 / 767 三档断点。 */
+
+* { box-sizing: border-box; }
+:root {
+  --brand: #1A5CFF;
+  --brand-2: #00D4FF;
+  --ink: #0F172A;
+  --ink-2: #22304A;
+  --ink-3: #5A6C8C;
+  --line: #E3ECFF;
+  --line-soft: #EDF2FA;
+  --sh-1: 0 2px 6px rgba(59, 81, 124, .06);
+  --sh-2: 0 12px 30px rgba(59, 81, 124, .10);
+  --sh-3: 0 24px 60px rgba(59, 81, 124, .14);
+}
+html { scroll-behavior: smooth; scrollbar-width: thin; }
+body {
+  margin: 0; color: #16233c; background: #fff;
+  font: 15px/1.7 "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+.inner { width: 1180px; max-width: calc(100% - 48px); margin: 0 auto; }
+.wrap { width: 1200px; max-width: calc(100% - 32px); margin: 0 auto; }
+.mini { font-size: 13px; color: #6b7c99; }
+
+/* ========== 按钮 ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; cursor: pointer; font: inherit; font-size: 15px; border-radius: 10px;
+  height: 48px; padding: 0 24px; transition: transform .18s ease, box-shadow .18s ease, background .18s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, #1A5CFF, #00A0E9); color: #fff;
+  box-shadow: 0 10px 24px rgba(26, 92, 255, .28);
+}
+.btn-line { background: #fff; color: #22304A; border: 1px solid #DCE7FB; }
+.btn-line:hover { border-color: #B9D0FA; color: #1A5CFF; }
+.btn i { width: 6px; height: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+
+/* ================================================================
+   §2.2.1 顶部导航：默认透明，滚动 >80px 转白玻璃
+   ================================================================ */
+.site-head {
+  position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 1000;
+  background: transparent; transition: background .3s, box-shadow .3s;
+}
+.site-head.scrolled { background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgba(10, 31, 68, .08); }
+.head-inner { display: flex; align-items: center; gap: 28px; height: 72px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; transition: opacity .2s; min-height: 44px; }
+.brand:hover { opacity: .85; }
+.brand:focus-visible { outline: 2px solid #7FB0FF; outline-offset: 4px; border-radius: 8px; }
+.scrolled .brand { color: #0A1F44; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #1A5CFF, #00D4FF); flex: none; }
+.brand-text { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+.main-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
+.nav-item { position: relative; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 10px 14px; border: 0; background: none;
+  border-radius: 8px; color: rgba(255, 255, 255, .92); font: inherit; font-size: 15px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.scrolled .nav-link { color: #22304A; }
+.nav-link:hover, .nav-link.on, .nav-item.on > .nav-link { background: rgba(255, 255, 255, .14); }
+.scrolled .nav-link:hover, .scrolled .nav-link.on, .scrolled .nav-item.on > .nav-link { background: #EEF4FF; color: #1A5CFF; }
+.caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; }
+.drop-panel {
+  position: absolute; top: 54px; left: 0; z-index: 1001; min-width: 200px; padding: 14px;
+  background: #fff; border: 1px solid #E3ECFF; border-radius: 14px; box-shadow: 0 24px 60px rgba(10, 31, 68, .18);
+  display: none;
+}
+.nav-item.on .drop-panel { display: block; }
+.drop-card { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: #22304A; white-space: nowrap; transition: background .2s, transform .2s; }
+.drop-card:hover { background: #F4F8FF; color: #1A5CFF; transform: translateY(-2px); }
+.head-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px;
+  border-radius: 10px; border: 1px solid transparent; font: inherit; font-size: 14px; cursor: pointer;
+  white-space: nowrap; transition: background .2s, color .2s, border-color .2s;
+}
+.nav-btn--line { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .32); color: #fff; }
+.scrolled .nav-btn--line { background: #fff; border-color: #DCE7FB; color: #22304A; }
+.nav-btn--pri { background: #1A5CFF; color: #fff; box-shadow: 0 8px 18px rgba(26, 92, 255, .28); }
+.nav-btn--pri:hover { background: #0F4BE0; }
+.head-burger {
+  display: none; margin-left: auto; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .32); border-radius: 10px; background: rgba(255, 255, 255, .14);
+  place-content: center; gap: 5px;
+}
+.head-burger i { display: block; width: 20px; height: 2px; background: #fff; }
+.scrolled .head-burger { border-color: #DCE7FB; background: #fff; }
+.scrolled .head-burger i { background: #22304A; }
+.head-drawer {
+  position: fixed; top: 72px; left: 0; right: 0; z-index: 1002; display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 16px 18px; background: #fff; border-top: 1px solid #E3ECFF;
+  box-shadow: 0 24px 60px rgba(10, 31, 68, .18); max-height: calc(100vh - 72px); overflow: auto;
+}
+.head-drawer[hidden] { display: none; }
+.head-mask { position: fixed; left: 0; right: 0; top: 72px; bottom: 0; z-index: 1001; background: rgba(6, 14, 28, .32); }
+.head-mask[hidden] { display: none; }
+.drawer-link { padding: 13px 4px; font-size: 15px; color: #22304A; border-bottom: 1px solid #EEF4FF; }
+.drawer-link:active, .drawer-link:hover { color: #1A5CFF; }
+.head-drawer .btn { margin-top: 14px; width: 100%; }
+@media (max-width: 1099px) {
+  .main-nav, .head-actions { display: none; }
+  .head-burger { display: grid; }
+}
+
+/* ================================================================
+   §2.2.1 HERO：120° 三段渐变 + 网格光点 + 双 glow + 6fr/6fr
+   ================================================================ */
+.hero {
+  position: relative; height: 550px; overflow: hidden; color: #fff;
+  background: linear-gradient(120deg, #061A3A 0%, #0B3D91 45%, #1A5CFF 100%);
+}
+#heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-glow { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+.hero-glow.g1 { width: 420px; height: 420px; top: -120px; right: 8%; background: rgba(0, 212, 255, .35); filter: blur(90px); animation: breathe 9s ease-in-out infinite; }
+.hero-glow.g2 { width: 360px; height: 360px; bottom: -140px; left: 12%; background: rgba(26, 92, 255, .45); filter: blur(90px); animation: breathe 11s ease-in-out infinite reverse; }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.15); opacity: 1; } }
+.hero-inner {
+  position: relative; display: grid; grid-template-columns: 6fr 6fr; gap: 36px; align-items: center;
+  height: 100%; padding-top: 56px; max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px;
+}
+.hero-copy { max-width: 560px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); font-size: 13px; color: #D8E6FF;
+}
+.hero-title { font-size: 40px; line-height: 1.25; margin: 18px 0 14px; letter-spacing: .5px; color: #fff; }
+.hero-title .caret { color: #00D4FF; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-sub { font-size: 16px; color: #C9DCFF; margin-bottom: 18px; }
+.hero-trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; font-size: 13.5px; color: #A9C4F5; }
+.hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-trust i { width: 6px; height: 6px; border-radius: 50%; background: #4BE3B0; flex: none; }
+.hero-desc { font-size: 14px; line-height: 1.7; color: #C3D8FA; margin-bottom: 12px; }
+.hero-note { font-size: 13.5px; color: #B7CFF2; margin-bottom: 10px; }
+.hero-type { font-size: 13px; line-height: 1.6; color: #9FD8FF; margin-bottom: 22px; }
+@media (max-width: 900px) { .hero-type { margin-bottom: 18px; } }
+.hero-actions { display: flex; align-items: center; gap: 12px; }
+.hero-actions .btn-line { background: transparent; color: #E6F0FF; border-color: rgba(160, 195, 255, .45); }
+.hero-visual { display: flex; justify-content: flex-end; min-width: 0; }
+
+/* HERO 右列：白色模拟网页窗口（96px 侧栏 + ≤6 元素主区 + 2px 进度条） */
+.mock-window {
+  width: 100%; max-width: 600px; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .96);
+  color: #0B1B33; box-shadow: 0 30px 80px rgba(3, 16, 44, .45);
+  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+}
+.mock-bar { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F1F5FF; border-bottom: 1px solid #E3ECFF; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.r { background: #FF5F57; }
+.dot.y { background: #FFBD2E; }
+.dot.g { background: #28C840; }
+.mock-url { margin-left: 10px; font-size: 12px; color: #6B7FA8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-tabs { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.mock-tab { font: inherit; font-size: 12px; padding: 3px 8px; border: 0; border-radius: 999px; background: none; color: #6B7FA8; cursor: pointer; white-space: nowrap; }
+.mock-tab.on { background: #E6F0FF; color: #1A5CFF; font-weight: 600; }
+.mock-play { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; color: #1A5CFF; background: #E6F0FF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.mock-play::before { content: ""; width: 2px; height: 9px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; }
+.mock-play.on::before { width: 0; height: 0; border: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.mock-body { display: grid; grid-template-columns: 96px 1fr; min-height: 264px; }
+.mock-side { background: #F8FAFF; border-right: 1px solid #E3ECFF; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; }
+.mock-side-item { font-size: 12.5px; color: #5A6C8C; padding: 7px 8px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-side-item.on { background: #E6F0FF; color: #1A5CFF; font-weight: 600; }
+.mock-main { padding: 14px; background: #fff; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.mock-screen { display: flex; flex-direction: column; gap: 10px; }
+.mock-screen[hidden] { display: none; }
+.chat-line { font-size: 13px; line-height: 1.5; padding: 9px 12px; border-radius: 10px; max-width: 92%; }
+.chat-line.user { align-self: flex-end; background: #1A5CFF; color: #fff; }
+.chat-line.bot { align-self: flex-start; background: #F1F5FF; color: #22304A; }
+.tool-cards { display: flex; gap: 8px; }
+.tool-card { flex: 1; min-width: 0; background: #F8FAFF; border: 1px solid #E3ECFF; border-radius: 10px; padding: 8px; font-size: 12px; color: #5A6C8C; }
+.tool-card b { display: block; font-size: 14px; color: #0A1F44; }
+.mock-approve { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFF6EC; border: 1px solid #FFE0BF; color: #8A4B00; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+.mock-btn { background: #FF8A3D; color: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; white-space: nowrap; }
+.mock-foot { height: 2px; background: #E9F0FB; }
+.mock-foot i { display: block; width: 0; height: 2px; background: #1A5CFF; transition: width .3s linear; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow, .hero-title .caret { animation: none; }
+}
+
+/* ================================================================
+   §2.2.3 类图片组件族：禁用图片标签，全部 DOM + CSS
+   ================================================================ */
+.shot { background: #fff; border-radius: 12px; box-shadow: var(--sh-1); overflow: hidden; aspect-ratio: 16 / 10; }
+.shot-bar { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F1F5FF; border-bottom: 1px solid #E3ECFF; }
+.shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: #D7E1F5; }
+.shot-bar span { margin-left: 8px; font-size: 11px; color: #6B7FA8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot-body { display: grid; grid-template-columns: 72px 1fr; height: calc(100% - 32px); }
+.shot-side { background: #F8FAFF; padding: 10px 8px; display: flex; flex-direction: column; gap: 8px; }
+.shot-side i { height: 8px; border-radius: 4px; background: #E3ECFF; }
+.shot-side i:first-child { background: var(--brand); opacity: .75; }
+.shot-main { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot-row { height: 10px; border-radius: 5px; background: #EEF3FB; }
+.shot-row.w60 { width: 60%; }
+.shot-row.w80 { width: 80%; }
+.shot-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.shot-blocks b { height: 38px; border-radius: 8px; background: #F4F8FF; border: 1px solid #E3ECFF; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 56px; }
+.bars i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #8FB2FF, #1A5CFF); }
+.bars i:nth-child(even) { background: linear-gradient(180deg, #6FE0FF, #0093D9); }
+.shot-chart {
+  background: #fff; border-radius: 12px; box-shadow: var(--sh-1); overflow: hidden; aspect-ratio: 16 / 10;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.shot-chart-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.shot-chart-hd b { font-size: 14px; color: var(--ink); }
+.shot-chart-hd span { font-size: 11px; color: #7B8CA8; }
+.shot-chart .bars { height: 84px; }
+.shot-chart .bars i { position: relative; min-width: 0; }
+.bar-labels { display: flex; gap: 6px; }
+.bar-labels span { flex: 1; min-width: 0; font-size: 10.5px; color: #6B7FA8; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.faux-visual {
+  position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(120% 80% at 82% 8%, rgba(26, 92, 255, .18), transparent 60%),
+    radial-gradient(90% 70% at 8% 92%, rgba(0, 127, 255, .16), transparent 60%),
+    linear-gradient(150deg, #EEF5FF, #DCEBFF);
+}
+.faux-visual::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(26, 92, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 92, 255, .07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.faux-visual .float { position: absolute; background: #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(16, 40, 90, .12); padding: 10px 12px; font-size: 12px; color: #5A6C8C; }
+.faux-visual .float b { display: block; font-size: 20px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.faux-visual .f1 { top: 14%; left: 10%; }
+.faux-visual .f2 { top: 44%; right: 8%; }
+.faux-visual .f3 { bottom: 10%; left: 26%; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(26, 92, 255, .08); font-size: 13px; color: #2A4A7F; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.faux-logo { display: inline-flex; align-items: center; gap: 8px; }
+.faux-logo::before { content: ""; width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #1A5CFF, #00D4FF); }
+.faux-logo span { font-size: 14px; color: var(--ink-3); letter-spacing: .02em; }
+.logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; margin-top: 22px; }
+.proof-strip { display: grid; grid-template-columns: 1.15fr 1.15fr .9fr; gap: 20px; margin-top: 24px; align-items: stretch; }
+.proof-strip .faux-visual { height: 100%; aspect-ratio: auto; min-height: 220px; }
+
+/* ================================================================
+   §2.2.2 主体区（既有版式，最小改动）
+   ================================================================ */
+.sec, .band-flow, .band-evidence, .tl { padding: 74px 0; }
+.sec:nth-of-type(even):not(.sec--stage), .band-evidence { background: #f6f9ff; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 1px; color: #1A5CFF; }
+.kicker i { width: 18px; height: 2px; background: #1A5CFF; display: inline-block; }
+.sec-head h2 { font-size: 30px; line-height: 1.3; margin: 10px 0 8px; color: #0F172A; }
+.sec-head p { color: #5b6b85; font-size: 15px; }
+.sec-tag { font-size: 12px; color: #1A5CFF; background: #eef4ff; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.more { font-size: 13px; color: #1A5CFF; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.more i { width: 6px; height: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+.sec-foot { color: #6b7c99; font-size: 13px; margin-top: 22px; }
+
+/* 四步流程 */
+.flow-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.flow-node { background: #fff; border: 1px solid #e3ecfa; border-radius: 10px; padding: 22px; box-shadow: var(--sh-1); }
+.flow-no { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #1A5CFF; }
+.flow-node h3 { font-size: 17px; margin: 8px 0 10px; }
+.flow-node p { font-size: 13.5px; color: #5b6b85; }
+.flow-node b { display: inline-block; margin-top: 12px; font-size: 12px; color: #12a37a; }
+.flow-foot { margin-top: 20px; font-size: 13px; color: #6b7c99; }
+
+/* 工位卡（.tile 内含一张 .shot 伪截图） */
+.tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tile { background: #fff; border: 1px solid #e3ecfa; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--sh-1); }
+.tile-shot { padding: 14px 14px 0; }
+.tile-shot .shot { box-shadow: none; border: 1px solid #EEF3FB; }
+.tile-body { padding: 18px 24px 24px; }
+.tile-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #eef4ff; color: #1A5CFF; font-style: normal; font-size: 15px; margin-bottom: 14px; }
+.tile h4 { font-size: 18px; margin-bottom: 10px; }
+.ws-pain { font-size: 13.5px; color: #b0443a; background: #fff4f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+.ws-sol { font-size: 13.5px; color: #1f3557; margin-bottom: 8px; }
+.ws-note { font-size: 12.5px; color: #6b7c99; }
+.tile-foot { border-top: 1px solid #eef2f9; padding: 14px 24px; }
+
+/* 证据表 */
+.ev-table { background: #fff; border: 1px solid #e3ecfa; border-radius: 10px; overflow: hidden; }
+.ev-head, .ev-row { display: grid; grid-template-columns: 1.1fr .7fr .7fr .7fr 1fr .7fr; gap: 12px; padding: 13px 18px; font-size: 13.5px; }
+.ev-head { background: #0e2240; color: #fff; font-size: 13px; }
+.ev-row { border-top: 1px solid #eef2f9; }
+.ev-row:last-child { border-bottom: 0; }
+.ev-row span:last-child { color: #b0443a; }
+.ev-note { font-size: 12.5px; color: #6b7c99; margin-top: 14px; }
+.ev-concl { font-size: 14px; color: #1f3557; margin-top: 6px; font-weight: 600; }
+
+/* 2×2 能力 */
+.ws-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ws-card { background: #fff; border: 1px solid #e3ecfa; border-radius: 10px; padding: 24px; box-shadow: var(--sh-1); }
+.ws-head { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.ws-head i { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #eef4ff; color: #1A5CFF; font-style: normal; font-size: 12px; }
+.ws-line { font-size: 13.5px; color: #4a5b76; }
+.ws-note { font-size: 12.5px; color: #7b8aa5; margin-top: 8px; }
+
+/* 时间轴 */
+.tl-line { height: 2px; background: linear-gradient(90deg, #1A5CFF, #00D4FF); margin-bottom: 26px; }
+.tl-nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tl-node { background: #fff; border: 1px solid #e3ecfa; border-radius: 10px; padding: 22px; position: relative; box-shadow: var(--sh-1); }
+.tl-dot { position: absolute; top: -7px; left: 22px; width: 12px; height: 12px; border-radius: 50%; background: #1A5CFF; box-shadow: 0 0 0 4px #eef4ff; }
+.tl-no { font-size: 12px; color: #1A5CFF; }
+.tl-node h3 { font-size: 16px; margin: 6px 0 8px; }
+.tl-node p { font-size: 13px; color: #5b6b85; }
+.tl-node b { display: inline-block; margin-top: 10px; font-size: 12px; color: #12a37a; }
+.tl-note { margin-top: 18px; font-size: 12.5px; color: #6b7c99; }
+
+/* 行动号召 */
+.band-cta { padding: 80px 0; background: linear-gradient(120deg, #0b1c38, #123a6b); color: #fff; text-align: center; }
+.cta-in { width: 760px; max-width: calc(100% - 48px); margin: 0 auto; }
+.band-cta h2 { font-size: 32px; margin-bottom: 14px; }
+.band-cta p { color: #c3d2ea; }
+.band-cta p.mini { color: #8fa3c8; font-size: 13px; margin-top: 8px; }
+.cta-grid { display: flex; gap: 12px; justify-content: center; margin-top: 26px; }
+.band-cta .btn-line { background: transparent; color: #E6F0FF; border-color: rgba(160, 195, 255, .45); }
+
+/* ================================================================
+   §2.2.4 演示台：浅色段 + 浏览器框架 + 假后台（与主体区同一色板）
+   ================================================================ */
+.sec--stage {
+  position: relative; background: linear-gradient(180deg, #F8FBFF, #EDF3FE);
+  border-top: 1px solid #E8F0FD; border-bottom: 1px solid #E8F0FD; padding: 80px 0;
+}
+.sec--stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 92, 255, .045) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(26, 92, 255, .045) 0 1px, transparent 1px 24px);
+}
+.sec--stage > * { position: relative; }
+.stage-hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin: 0 auto 22px; }
+.stage-kicker { display: inline-block; font-size: 12px; letter-spacing: 1px; color: #1A5CFF; margin-bottom: 6px; }
+.stage-hd h2 { font-size: 26px; line-height: 1.3; color: #0F172A; font-weight: 800; }
+.stage-hd .play { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #C7D8FA; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; vertical-align: 2px; }
+.stage-hd .play::after { content: ""; border-left: 7px solid #1A5CFF; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.stage-more { font-size: 14px; color: #1A5CFF; text-decoration: none; white-space: nowrap; }
+.stage-more:hover { text-decoration: underline; }
+.stage-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.stage-tab { height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #DCE7FB; background: #EFF4FF; color: #3D4E68; font: inherit; font-size: 13.5px; cursor: pointer; transition: .18s; }
+.stage-tab:hover { background: #E5EEFF; }
+.stage-tab[aria-selected="true"] { background: #1A5CFF; border-color: #1A5CFF; color: #fff; font-weight: 600; box-shadow: 0 6px 14px rgba(26, 92, 255, .24); }
+.stage-frame { background: #fff; border: 1px solid #E3ECFF; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(59, 81, 124, .14), 0 2px 6px rgba(59, 81, 124, .05); }
+.stage-bar { height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #F7FAFF; border-bottom: 1px solid #E8F0FD; }
+.stage-bar i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.stage-bar .r { background: #FF5F57; }
+.stage-bar .y { background: #FFBD2E; }
+.stage-bar .g { background: #28C840; }
+.stage-url { margin-left: 8px; font-size: 12px; color: #7B8CA8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage-tools { margin-left: auto; display: flex; gap: 14px; flex: 0 0 auto; }
+.stage-tools button { border: 0; background: none; color: #5A6C8C; font: inherit; font-size: 12.5px; cursor: pointer; padding: 0; }
+.stage-tools button:hover { color: #1A5CFF; }
+.stage-body { height: 430px; background: #F6F9FF; }
+.sv-app { display: flex; height: 100%; background: #F6F9FF; font-size: 12px; color: #2B3A55; }
+.sv-app[hidden] { display: none; }
+.sv-side { width: 124px; flex: 0 0 124px; background: #F2F6FF; color: #5A6C8C; border-right: 1px solid #E7EEFB; padding: 9px 8px; display: flex; flex-direction: column; gap: 4px; }
+.sv-brand { display: flex; align-items: center; gap: 6px; color: #0F172A; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.sv-brand::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #1A5CFF, #00D4FF); flex: none; }
+.sv-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-menu { display: flex; flex-direction: column; gap: 3px; }
+.sv-menu b { padding: 5px 8px; border-radius: 7px; font-size: 11px; font-weight: 400; color: #5A6C8C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-menu b.on { background: #1A5CFF; color: #fff; font-weight: 600; }
+.sv-user { margin-top: auto; padding-top: 5px; border-top: 1px solid #E7EEFB; font-size: 10px; color: #9EA8BB; line-height: 1.5; }
+.sv-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
+.sv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sv-crumb { color: #7B8CA8; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-acts { display: flex; gap: 5px; flex: 0 0 auto; }
+.sv-acts b { padding: 2px 7px; border: 1px solid #DDE6F5; border-radius: 6px; background: #fff; font-size: 10px; font-weight: 500; color: #33415C; white-space: nowrap; }
+.sv-acts b.pri { background: #1A5CFF; border-color: #1A5CFF; color: #fff; }
+.sv-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sk2 { display: flex; flex-direction: column; gap: 1px; padding: 5px 8px; border: 1px solid #E3EBF8; border-radius: 8px; background: #fff; min-width: 0; }
+.sk2 span { font-size: 10px; color: #7B8CA8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk2 b { font-size: 14px; line-height: 1.2; color: #12233F; font-variant-numeric: tabular-nums; }
+.sk2 em { font-style: normal; font-size: 9.5px; color: #0E9F6E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk2 em.down { color: #D97706; }
+.sv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.85fr 1fr; gap: 6px; }
+.sv-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 6px 9px; border: 1px solid #E3EBF8; border-radius: 8px; background: #fff; }
+.sv-card .sv-mini { margin-top: auto; padding-top: 6px; }
+.sv-th, .sv-tr { display: grid; grid-template-columns: .85fr 1.5fr .7fr .8fr; gap: 6px; padding: 3px 0; border-bottom: 1px dashed #EDF2FA; font-size: 10px; align-items: center; }
+.sv-th { color: #7B8CA8; }
+.sv-tr span, .sv-tr b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.sv-tr .s { color: #0E9F6E; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-tr .s.warn { color: #D97706; }
+.sv-ph { margin: 1px 0 4px; font-size: 10px; font-weight: 600; color: #12233F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-steps { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+.sv-steps i { font-style: normal; font-size: 9.5px; padding: 2px 6px; border-radius: 6px; background: #F1F5FF; color: #5A6C8C; }
+.sv-steps i.on { background: #E6F0FF; color: #1A5CFF; }
+.sv-chip { display: inline-block; margin: 0 3px 3px 0; padding: 2px 6px; border-radius: 6px; background: #F1F5FF; font-size: 9.5px; color: #5A6C8C; }
+.sv-chip.warn { background: #FFF6E6; color: #B26A00; }
+.sv-list { margin-top: 2px; }
+.sv-list .li { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-bottom: 1px dashed #EDF2FA; font-size: 10px; color: #5A6C8C; }
+.sv-list .li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-list .li b { color: #12233F; font-weight: 600; white-space: nowrap; }
+.sv-bars { display: flex; align-items: flex-end; gap: 5px; height: 92px; margin-top: 2px; }
+.sv-bars i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #4B8BFF, #1A5CFF); }
+.sv-bars i:nth-child(even) { background: linear-gradient(180deg, #00D4FF, #0093D9); }
+.sv-legend { display: flex; gap: 10px; margin-top: 3px; font-size: 9.5px; color: #7B8CA8; }
+.sv-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+.sv-mini div { padding: 4px 6px; border: 1px solid #E9F0FB; border-radius: 7px; background: #F8FAFF; font-size: 9.5px; color: #7B8CA8; }
+.sv-mini b { display: block; font-size: 12px; color: #12233F; }
+.sv-foot { display: flex; gap: 10px; font-size: 9.5px; color: #8FA0BC; }
+.sv-foot .page { margin-left: auto; }
+.stage-foot { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #F7FAFF; border-top: 1px solid #E8F0FD; font-size: 12px; color: #5A6C8C; }
+.prog { flex: 1; height: 4px; border-radius: 2px; background: #E6EEFB; overflow: hidden; min-width: 60px; }
+.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1A5CFF, #00D4FF); transition: width .3s linear; }
+.stage-frame:fullscreen { display: flex; flex-direction: column; justify-content: center; background: #EEF4FF; }
+@media (max-width: 1023px) {
+  .sec--stage { padding: 64px 0; }
+  .stage-body { height: 420px; }
+  .sv-side { width: 96px; flex-basis: 96px; }
+  .sv-app { font-size: 11px; }
+  .proof-strip { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .stage-hd { flex-wrap: wrap; gap: 8px; }
+  .stage-hd h2 { font-size: 20px; }
+  .stage-tabs { gap: 8px; margin-bottom: 14px; }
+  .stage-tab { height: 36px; padding: 0 12px; font-size: 13px; }
+  .stage-body { height: auto; min-height: 420px; }
+  .sv-side { width: 46px; flex-basis: 46px; padding: 8px 6px; }
+  .sv-brand span, .sv-user { display: none; }
+  .sv-menu b { display: block; height: 16px; padding: 0; font-size: 0; border-radius: 5px; background: #E3ECFF; }
+  .sv-menu b.on { background: #1A5CFF; }
+  .sv-kpi { grid-template-columns: 1fr 1fr; }
+  .sv-grid { grid-template-columns: 1fr; }
+  .sv-card { min-height: 0; }
+  .sv-main { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }
+
+/* ================================================================
+   §2.4 页脚：ccunc 同款四列 + 备案行
+   ================================================================ */
+.site-foot { background: #081226; color: #9fb0d0; padding: 48px 0 26px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px 44px; }
+.foot-brand b { color: #fff; font-size: 18px; }
+.foot-slogan { color: #8fa3c8; font-size: 13px; line-height: 1.8; margin: 10px 0 6px; }
+.foot-copy { color: #6f819f; font-size: 12px; }
+.foot-grid h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+.foot-grid p { font-size: 13px; line-height: 1.9; color: #9FB0D0; }
+.foot-bottom { border-top: 1px solid rgba(120, 150, 200, .18); margin-top: 34px; padding-top: 16px; text-align: center; font-size: 13px; color: #8FA3C8; }
+.foot-bottom a:hover { color: #fff; }
+
+/* ================================================================
+   申请体验模态（#applyMask + window.openApply）
+   ================================================================ */
+.dmask { position: fixed; inset: 0; background: rgba(6, 14, 28, .6); z-index: 1200; }
+.dmask[hidden] { display: none; }
+.dialog {
+  position: fixed; z-index: 1201; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 520px; max-width: calc(100% - 32px); background: #fff; border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(6, 14, 28, .4); max-height: 90vh; overflow: auto;
+}
+.dialog[hidden] { display: none; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #eef2f9; }
+.dialog-head b { font-size: 17px; }
+.dialog-head .btn { height: 34px; padding: 0 14px; font-size: 13px; }
+.dialog-foot { padding: 16px 22px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.dialog form { padding: 6px 22px 0; }
+.field { margin: 14px 0; }
+.field label { display: block; font-size: 13px; color: #33465f; margin-bottom: 6px; }
+.field label em { color: #d33c2c; font-style: normal; margin-left: 2px; }
+.field input, .field select, .field textarea { width: 100%; border: 1px solid #d8e2f2; border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 14px; color: #16233c; background: #fbfdff; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid #cfe0ff; border-color: #8fb6ff; }
+.field.bad input, .field.bad textarea { border-color: #e2705f; background: #fff7f5; }
+.field small { color: #d33c2c; font-size: 12px; }
+.form-err { color: #d33c2c; font-size: 13px; margin: 4px 0 0; }
+.apply-ok { color: #12a37a; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #0e2240; color: #fff; font-size: 13px; padding: 10px 18px; border-radius: 999px; z-index: 1300; }
+
+/* ================================================================
+   手机版：固定顶栏 + 底部 tabbar（演示台与 HERO 同源）
+   ================================================================ */
+.topbar {
+  position: sticky; top: 0; z-index: 1000; height: 56px; display: flex; align-items: center; gap: 10px;
+  padding: 0 14px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E3ECFF; color: #0A1F44;
+}
+.tb-brand { display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 44px; }
+.tb-logo { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #1A5CFF, #00D4FF); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.tb-burger { margin-left: auto; background: none; border: 0; padding: 10px; display: grid; gap: 4px; min-width: 44px; min-height: 44px; place-content: center; cursor: pointer; }
+.tb-burger i { width: 20px; height: 2px; background: #22304A; display: block; }
+.m-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 78vw; max-width: 340px; background: #fff; color: #22304A;
+  z-index: 1100; transform: translateX(102%); transition: transform .24s ease; padding: 18px;
+  display: flex; flex-direction: column; gap: 4px; overflow: auto;
+}
+.m-drawer.on { transform: translateX(0); }
+.drawer-hd { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; }
+.drawer-hd b { font-size: 16px; }
+.drawer a { min-height: 48px; display: flex; align-items: center; }
+.mask { position: fixed; inset: 0; background: rgba(6, 14, 28, .55); z-index: 1099; }
+.mask[hidden] { display: none; }
+.m-tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, .97); border-top: 1px solid #E3ECFF; padding-bottom: env(safe-area-inset-bottom);
+}
+.m-tabbar a { display: grid; place-items: center; min-height: 56px; font-size: 12px; color: #5A6C8C; }
+.m-tabbar a.on { color: #1A5CFF; font-weight: 600; }
+.m-tabbar button { border: 0; background: none; font: inherit; font-size: 12px; color: #1A5CFF; font-weight: 600; min-height: 56px; }
+
+@media (max-width: 1100px) {
+  .proof-strip { grid-template-columns: 1fr 1fr; }
+  .proof-strip .faux-visual { grid-column: 1 / -1; min-height: 180px; }
+}
+@media (max-width: 900px) {
+  .hero { height: auto; padding: 92px 0 52px; }
+  .hero-inner { grid-template-columns: 1fr; height: auto; padding-top: 0; gap: 26px; }
+  .hero-copy { max-width: none; }
+  .hero-title { font-size: 30px; min-height: 0; margin: 14px 0 12px; }
+  .hero-sub { font-size: 15px; }
+  .hero-visual { justify-content: center; }
+  .mock-window { transform: none; max-width: 100%; }
+  .mock-url { max-width: 118px; }
+  .mock-tab { font-size: 11.5px; padding: 3px 6px; }
+  .flow-band, .tile-grid, .tl-nodes { grid-template-columns: 1fr 1fr; }
+  .ev-head, .ev-row { grid-template-columns: 1fr 1fr 1fr; }
+  .sec, .band-flow, .band-evidence, .tl { padding: 52px 0; }
+  .sec-head { flex-direction: column; align-items: flex-start; }
+  .sec-head h2 { font-size: 24px; }
+  .ws-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .proof-strip { grid-template-columns: 1fr; }
+  .bar-labels span { white-space: normal; line-height: 1.25; font-size: 9.5px; }
+  .faux-visual .float { padding: 8px 10px; }
+  .faux-visual .float b { font-size: 17px; }
+  .faux-visual .f3 { display: none; }
+  .proof-strip .faux-visual { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .hero { padding: 84px 0 40px; }
+  .flow-band, .tile-grid, .tl-nodes { grid-template-columns: 1fr; }
+  .inner { max-width: calc(100% - 28px); }
+  .wrap { max-width: calc(100% - 24px); }
+  .sec-head h2 { font-size: 21px; }
+  .dialog { width: calc(100% - 24px); }
+  .dialog form { padding: 4px 16px 0; }
+  .cta-grid { flex-direction: column; }
+  .cta-grid .btn { width: 100%; justify-content: center; }
+  .site-foot { padding-bottom: 76px; }
+  .foot-grid { gap: 24px 20px; }
+  .stage-tab { min-height: 36px; }
+  .sv-acts b { padding: 2px 5px; }
+  .sv-tr, .sv-th { grid-template-columns: 1fr 1.1fr .8fr; }
+  .sv-tr span:nth-child(4), .sv-th b:nth-child(4) { display: none; }
+}
+
+</style>
+</head>
+<body id="top" data-hero-archetype="H1" data-body-archetype="B1" data-provenance="focus-pages">
+<nav class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="http://www.ccunc.com/" title="苏柏亚 · 公司官网首页"><i class="brand-mark" aria-hidden="true"></i><b class="brand-text">苏柏亚</b></a>
+    <div class="main-nav"><div class="nav-item"><button class="nav-link" type="button" aria-expanded="false">档案怎么立<i class="caret" aria-hidden="true"></i></button><div class="drop-panel"><a class="drop-card" href="#pain">三种存法各漏一处</a><a class="drop-card" href="#flow">四列摊开缺项先拦</a></div></div><div class="nav-item"><button class="nav-link" type="button" aria-expanded="false">真界面<i class="caret" aria-hidden="true"></i></button><div class="drop-panel"><a class="drop-card" href="#demo">员工档案归档工作台</a><a class="drop-card" href="#demo">厂区安全培训驾驶舱</a></div></div><div class="nav-item"><button class="nav-link" type="button" aria-expanded="false">谁在用<i class="caret" aria-hidden="true"></i></button><div class="drop-panel"><a class="drop-card" href="#evidence">2026 年对账簿</a><a class="drop-card" href="#path">先跑一个厂区</a></div></div></div>
+    <div class="head-actions"><a class="nav-btn nav-btn--line" href="#demo">先看真界面</a><button class="nav-btn nav-btn--pri" type="button" data-toggle="apply">申请体验</button></div>
+    <button class="head-burger" id="headBurger" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<div class="head-drawer" id="headDrawer" hidden><a class="drawer-link" href="#pain">档案怎么立 · 三种存法各漏一处</a><a class="drawer-link" href="#flow">档案怎么立 · 四列摊开缺项先拦</a><a class="drawer-link" href="#demo">真界面 · 员工档案归档工作台</a><a class="drawer-link" href="#demo">真界面 · 厂区安全培训驾驶舱</a><a class="drawer-link" href="#evidence">谁在用 · 2026 年对账簿</a><a class="drawer-link" href="#path">谁在用 · 先跑一个厂区</a><button class="btn btn-primary" type="button" data-toggle="apply">申请体验</button></div>
+<div class="head-mask" id="headMask" hidden></div>
+<section class="hero" id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <i class="hero-glow g1" aria-hidden="true"></i>
+  <i class="hero-glow g2" aria-hidden="true"></i>
+  <div class="hero-inner"><div class="hero-copy">
+      <span class="hero-tag">培训档案管理 · 子系统 04</span>
+      <h1 class="hero-title">AI + 安全培训档案系统</h1>
+      <p class="hero-sub">AI 原生立档，人走档不缺页</p>
+      <div class="hero-trust"><span><i aria-hidden="true"></i>建档不重人</span><span><i aria-hidden="true"></i>归档不缺口</span><span><i aria-hidden="true"></i>查档不翻表</span></div>
+      <p class="hero-desc">一人一年一档：学时、课程数、证明材料，缺哪栏当场标出。</p>
+      <p class="hero-note">归档前先看影响面，归档后只许添页，不许改页。</p>
+      <p class="hero-type">缺项卡勾不动，先补证明材料 ｜ 2026 年 20 份档案，14 份已归、6 份等补</p>
+      <div class="hero-actions"><button class="btn btn-primary" type="button" data-toggle="apply">申请体验</button><a class="btn btn-line" href="#demo">先看归档台</a></div>
+    </div><div class="hero-visual">
+  <div class="mock-window" id="mockWindow">
+    <div class="mock-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+      <span class="mock-url" data-mock-url>demo.sbaiya.local/scene-1</span>
+      <div class="mock-tabs"><button class="mock-tab on" type="button" data-mscene="0" data-skey="scene-1">员工档案归档</button><button class="mock-tab" type="button" data-mscene="1" data-skey="scene-2">厂区安全培训</button><button class="mock-tab" type="button" data-mscene="2" data-skey="scene-3">我的培训档案</button></div>
+      <button class="mock-play" id="mockPlay" type="button" aria-label="暂停演示" aria-pressed="false"></button>
+    </div>
+    <div class="mock-body"><div class="mock-side">
+<div class="mock-side-item on">按年度分列</div>
+<div class="mock-side-item">预演影响面</div>
+<div class="mock-side-item">批量归档</div>
+<div class="mock-side-item">只许增补</div>
+    </div><div class="mock-main">
+<div class="mock-screen" data-ms="0"><div class="chat-line user">调一下「四列合计 · 按厂区」这一屏</div><div class="chat-line bot">缺项 6 来自建档中 4 加已更新 2，同一份档案只进一列</div><div class="tool-cards"><div class="tool-card"><span>2026 档案</span><b>20</b></div><div class="tool-card"><span>已归档</span><b>14</b></div></div><div class="mock-approve"><span>北京总部 · 归 3／缺 3</span><b class="mock-btn">归 3／缺 3</b></div></div><div class="mock-screen" data-ms="1" hidden><div class="chat-line user">调一下「三期趋势」这一屏</div><div class="chat-line bot">排名按完成率升序，45.00 的 6 行置首标红</div><div class="tool-cards"><div class="tool-card"><span>应参训</span><b>960</b></div><div class="tool-card"><span>已完成</span><b>588</b></div></div><div class="mock-approve"><span>2026-09 · 广州</span><b class="mock-btn">广州</b></div></div><div class="mock-screen" data-ms="2" hidden><div class="chat-line user">调一下「本人年度卡」这一屏</div><div class="chat-line bot">学时与登记值差 48.0，照实标口径待核，不抹平</div><div class="tool-cards"><div class="tool-card"><span>登记学时</span><b>150.0</b></div><div class="tool-card"><span>课程合计</span><b>102.0</b></div></div><div class="mock-approve"><span>2026 年度 · 卡内展开课程</span><b class="mock-btn">卡内展开课程</b></div></div>
+    </div></div>
+    <div class="mock-foot"><i data-mock-prog style="width:33.3%"></i></div>
+  </div>
+</div></div>
+</section>
+<section class="sec sec--stage" id="demo" data-demo="stage">
+  <div class="wrap">
+    <div class="stage-hd">
+      <div><span class="stage-kicker">归档那一天</span><h2><span class="play" aria-hidden="true"></span>三种存法，各漏在一处</h2></div>
+      <a class="stage-more" href="#apply">观看完整演示 ›</a>
+    </div>
+    <div class="stage-tabs" role="tablist" aria-label="演示场景">
+<button class="stage-tab on" type="button" role="tab" aria-selected="true" data-scene="scene-1">员工档案归档工作台</button>
+<button class="stage-tab" type="button" role="tab" aria-selected="false" data-scene="scene-2">厂区安全培训驾驶舱</button>
+<button class="stage-tab" type="button" role="tab" aria-selected="false" data-scene="scene-3">我的培训档案</button>
+    </div>
+    <div class="stage-frame" id="stageFrame">
+      <div class="stage-bar">
+        <i class="r"></i><i class="y"></i><i class="g"></i>
+        <span class="stage-url" data-url>demo.sbaiya.local/scene-1</span>
+        <span class="stage-tools"><button type="button" data-replay>重播</button><button type="button" data-full>全屏</button></span>
+      </div>
+      <div class="stage-body">
+<div class="sv-app" data-scene="scene-1">
+  <aside class="sv-side">
+    <div class="sv-brand"><span>培训档案管理</span></div>
+    <div class="sv-menu">
+<b class="on">按年度分列</b>
+<b>预演影响面</b>
+<b>批量归档</b>
+<b>只许增补</b>
+    </div>
+    <div class="sv-user">培训档案管理管理员</div>
+  </aside>
+  <div class="sv-main">
+    <div class="sv-top">
+      <div class="sv-crumb">工作台 / 培训档案管理 / 员工档案归档工作台</div>
+      <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+    </div>
+    <div class="sv-kpi">
+<div class="sk2"><span>2026 档案</span><b>20</b><em>四厂区合计</em></div>
+<div class="sk2"><span>已归档</span><b>14</b><em>只增补</em></div>
+<div class="sk2"><span>缺项待补</span><b>6</b><em>缺证明材料</em></div>
+<div class="sk2"><span>处理中</span><b>6</b><em>本屏待处理</em></div>
+    </div>
+    <div class="sv-grid">
+      <div class="sv-card">
+        <div class="sv-ph">四列合计 · 按厂区</div>
+        <div class="sv-th"><b>事项</b><b>环节 / 结论</b><b>状态</b><b>责任人</b></div>
+<div class="sv-tr"><span>北京总部</span><span>6 份</span><i class="s warn">归 3／缺 3</i><span>辅导员</span></div>
+<div class="sv-tr"><span>苏州分公司</span><span>5 份</span><i class="s warn">归 5／缺 0</i><span>教务干事</span></div>
+<div class="sv-tr"><span>广州分公司</span><span>4 份</span><i class="s warn">归 3／缺 1</i><span>现场核验</span></div>
+<div class="sv-tr"><span>集团全部</span><span>5 份</span><i class="s warn">归 3／缺 2</i><span>学院负责人</span></div>
+<div class="sv-tr"><span>按年度分列</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+<div class="sv-tr"><span>预演影响面</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+        <div class="sv-mini"><div>本屏条数<b>6</b></div><div>待确认<b>4</b></div><div>已加载<b>6</b></div></div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-ph">处置路径</div>
+        <div class="sv-steps"><i class="on">按年度分列</i><i>预演影响面</i><i>批量归档</i></div>
+        <div><span class="sv-chip warn">待确认 4 条</span><span class="sv-chip">四厂区合计</span><span class="sv-chip">只增补</span></div>
+        <div class="sv-list">
+<div class="li"><span>北京总部 归 3／缺 3</span><b>09:40</b></div>
+<div class="li"><span>苏州分公司 归 5／缺 0</span><b>09:41</b></div>
+<div class="li"><span>广州分公司 归 3／缺 1</span><b>09:42</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="sv-foot"><span>已加载 6 条</span><span>最后同步 09:40</span><span class="page">第 1 / 3 屏</span></div>
+  </div>
+</div>
+<div class="sv-app" data-scene="scene-2" hidden>
+  <aside class="sv-side">
+    <div class="sv-brand"><span>培训档案管理</span></div>
+    <div class="sv-menu">
+<b>按年度分列</b>
+<b class="on">预演影响面</b>
+<b>批量归档</b>
+<b>只许增补</b>
+    </div>
+    <div class="sv-user">培训档案管理管理员</div>
+  </aside>
+  <div class="sv-main">
+    <div class="sv-top">
+      <div class="sv-crumb">工作台 / 培训档案管理 / 厂区安全培训驾驶舱</div>
+      <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+    </div>
+    <div class="sv-kpi">
+<div class="sk2"><span>应参训</span><b>960</b><em>当期 24 条统计行</em></div>
+<div class="sk2"><span>已完成</span><b>588</b><em>超期 96</em></div>
+<div class="sk2"><span>完成率</span><b>61.25%</b><em>按人数加权</em></div>
+<div class="sk2"><span>处理中</span><b>6</b><em>本屏待处理</em></div>
+    </div>
+    <div class="sv-grid">
+      <div class="sv-card">
+        <div class="sv-ph">三期趋势</div>
+        <div class="sv-th"><b>事项</b><b>环节 / 结论</b><b>状态</b><b>责任人</b></div>
+<div class="sv-tr"><span>2026-09</span><span>57.22%</span><i class="s">广州</i><span>辅导员</span></div>
+<div class="sv-tr"><span>2026-10</span><span>51.88%</span><i class="s">苏州</i><span>教务干事</span></div>
+<div class="sv-tr"><span>2026-11</span><span>77.14%</span><i class="s">北京</i><span>现场核验</span></div>
+<div class="sv-tr"><span>按年度分列</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+<div class="sv-tr"><span>预演影响面</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+<div class="sv-tr"><span>批量归档</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+        <div class="sv-mini"><div>本屏条数<b>6</b></div><div>待确认<b>0</b></div><div>已加载<b>6</b></div></div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-ph">处置路径</div>
+        <div class="sv-steps"><i class="on">按年度分列</i><i>预演影响面</i><i>批量归档</i></div>
+        <div><span class="sv-chip">当期 24 条统计行</span><span class="sv-chip warn">超期 96</span></div>
+        <div class="sv-list">
+<div class="li"><span>2026-09 广州</span><b>09:41</b></div>
+<div class="li"><span>2026-10 苏州</span><b>09:42</b></div>
+<div class="li"><span>2026-11 北京</span><b>09:43</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="sv-foot"><span>已加载 6 条</span><span>最后同步 09:41</span><span class="page">第 2 / 3 屏</span></div>
+  </div>
+</div>
+<div class="sv-app" data-scene="scene-3" hidden>
+  <aside class="sv-side">
+    <div class="sv-brand"><span>培训档案管理</span></div>
+    <div class="sv-menu">
+<b>按年度分列</b>
+<b>预演影响面</b>
+<b class="on">批量归档</b>
+<b>只许增补</b>
+    </div>
+    <div class="sv-user">培训档案管理管理员</div>
+  </aside>
+  <div class="sv-main">
+    <div class="sv-top">
+      <div class="sv-crumb">工作台 / 培训档案管理 / 我的培训档案</div>
+      <div class="sv-acts"><b>刷新</b><b>导出</b><b class="pri">批量处理</b></div>
+    </div>
+    <div class="sv-kpi">
+<div class="sk2"><span>登记学时</span><b>150.0</b><em>档案登记值</em></div>
+<div class="sk2"><span>课程合计</span><b>102.0</b><em>完成记录折算</em></div>
+<div class="sk2"><span>已完成课程</span><b>13</b><em>共 30 门</em></div>
+<div class="sk2"><span>处理中</span><b>6</b><em>本屏待处理</em></div>
+    </div>
+    <div class="sv-grid">
+      <div class="sv-card">
+        <div class="sv-ph">本人年度卡</div>
+        <div class="sv-th"><b>事项</b><b>环节 / 结论</b><b>状态</b><b>责任人</b></div>
+<div class="sv-tr"><span>2026 年度</span><span>已归档</span><i class="s">卡内展开课程</i><span>辅导员</span></div>
+<div class="sv-tr"><span>2025 年度</span><span>建档中</span><i class="s warn">缺证明材料</i><span>教务干事</span></div>
+<div class="sv-tr"><span>差额</span><span>48.0</span><i class="s warn">口径待核</i><span>现场核验</span></div>
+<div class="sv-tr"><span>按年度分列</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+<div class="sv-tr"><span>预演影响面</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+<div class="sv-tr"><span>批量归档</span><span>按流程办理</span><i class="s">进行中</i><span>流程</span></div>
+        <div class="sv-mini"><div>本屏条数<b>6</b></div><div>待确认<b>2</b></div><div>已加载<b>6</b></div></div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-ph">处置路径</div>
+        <div class="sv-steps"><i class="on">按年度分列</i><i>预演影响面</i><i>批量归档</i></div>
+        <div><span class="sv-chip warn">待确认 2 条</span><span class="sv-chip">档案登记值</span><span class="sv-chip">完成记录折算</span></div>
+        <div class="sv-list">
+<div class="li"><span>2026 年度 卡内展开课程</span><b>09:42</b></div>
+<div class="li"><span>2025 年度 缺证明材料</span><b>09:43</b></div>
+<div class="li"><span>差额 口径待核</span><b>09:44</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="sv-foot"><span>已加载 6 条</span><span>最后同步 09:42</span><span class="page">第 3 / 3 屏</span></div>
+  </div>
+</div>
+      </div>
+      <div class="stage-foot"><div class="prog"><i data-prog style="width:33.3%"></i></div><span data-count>场景 1 / 3 · 自动演示中</span></div>
+    </div>
+    
+  </div>
+</section>
+<section class="sec" id="pain"><div class="inner"><div class="sec-head"><div><div class="kicker"><i></i>三种通行存法</div><h2>三种存法，各漏在一处</h2><p>档案在柜子里，证据在别人手里</p></div><span class="sec-tag">各漏一处</span></div><div class="tile-grid"><article class="tile"><div class="tile-shot"><figure class="shot" role="img" aria-label="年底一盘，刻盘进柜 界面示意：转岗、补训、离厂都不回写，箱子里躺的是最早那版">
+      <div class="shot-bar"><i></i><i></i><i></i><span>demo.sbaiya.local/pain</span></div>
+      <div class="shot-body"><div class="shot-side">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+      </div><div class="shot-main">
+<div class="shot-row w80"></div>
+<div class="shot-blocks"><b></b><b></b><b></b></div>
+<div class="shot-row"></div>
+      </div></div>
+    </figure></div><div class="tile-body"><i class="tile-ico">柜</i><h4>年底一盘，刻盘进柜</h4><p class="ws-pain">交出去那版就是最后一版</p><p class="ws-sol">转岗、补训、离厂都不回写，箱子里躺的是最早那版</p><p class="ws-note">点开看：四列泳道按年度实时分列</p></div><div class="tile-foot"><a class="btn btn-line" href="#demo">看归档台<i></i></a></div></article><article class="tile"><div class="tile-shot"><figure class="shot" role="img" aria-label="两张表，各算各的 界面示意：一张按人、一张按班组，分母不同源，谁也说不清哪个对">
+      <div class="shot-bar"><i></i><i></i><i></i><span>demo.sbaiya.local/pain</span></div>
+      <div class="shot-body"><div class="shot-side">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+      </div><div class="shot-main">
+<div class="shot-row w60"></div>
+<div class="bars"><i style="height:44%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:86%"></i></div>
+<div class="shot-row"></div>
+      </div></div>
+    </figure></div><div class="tile-body"><i class="tile-ico">表</i><h4>两张表，各算各的</h4><p class="ws-pain">例会上两个数打架</p><p class="ws-sol">一张按人、一张按班组，分母不同源，谁也说不清哪个对</p><p class="ws-note">点开看：加权口径与差额同屏</p></div><div class="tile-foot"><a class="btn btn-line" href="#demo">看驾驶舱<i></i></a></div></article><article class="tile"><div class="tile-shot"><figure class="shot" role="img" aria-label="先归了，缺的再补 界面示意：缺的那栏补不进正文，检查前只能另附说明">
+      <div class="shot-bar"><i></i><i></i><i></i><span>demo.sbaiya.local/pain</span></div>
+      <div class="shot-body"><div class="shot-side">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+      </div><div class="shot-main">
+<div class="shot-row"></div>
+<div class="shot-row w80"></div>
+<div class="shot-row w60"></div>
+<div class="shot-blocks"><b></b><b></b><b></b></div>
+      </div></div>
+    </figure></div><div class="tile-body"><i class="tile-ico">章</i><h4>先归了，缺的再补</h4><p class="ws-pain">归了档只许添页</p><p class="ws-sol">缺的那栏补不进正文，检查前只能另附说明</p><p class="ws-note">点开看：预演先给 n／m／k</p></div><div class="tile-foot"><a class="btn btn-line" href="#demo">看预演<i></i></a></div></article></div><p class="sec-foot">三种做法都不是不认真，是缺一个在归档口上拦一下的地方。</p></div></section>
+<section class="band-flow" id="flow"><div class="inner"><div class="sec-head"><div><div class="kicker"><i></i>归档那一天</div><h2>四列摊开，缺项先拦，再一次推进</h2><p>归档只发生一次，所以先看影响面</p></div><span class="sec-tag">四步</span></div><div class="flow-band"><div class="flow-node"><span class="flow-no">01</span><h3>按年度分列</h3><p>建档中、已更新、缺项待补、已归档四列同屏，列头给合计</p><p class="mini">缺项列由证明材料与最近培训时间派生</p><b>产出：四列台账</b></div><div class="flow-node"><span class="flow-no">02</span><h3>预演影响面</h3><p>勾选后先看将归档 n 条、缺材料 m 条、缺时间 k 条</p><p class="mini">缺项卡置灰，勾不动并给原因</p><b>产出：一份预演结论</b></div><div class="flow-node"><span class="flow-no">03</span><h3>批量归档</h3><p>一次提交 n 条，状态转已归档，年度不动</p><p class="mini">已归档数单调不减，重复提交幂等</p><b>产出：归档留痕</b></div><div class="flow-node"><span class="flow-no">04</span><h3>只许增补</h3><p>归档后只能补材料与备注，年度与姓名改不动</p><p class="mini">每次补充留操作人与时间</p><b>产出：一页增补记录</b></div></div><p class="flow-foot">归档口上只有一次机会，所以判据要写在按钮前面。</p><div class="proof-strip"><figure class="shot" role="img" aria-label="四列摊开，缺项先拦，再一次推进 界面示意：左侧四项菜单，主区表格与统计块">
+      <div class="shot-bar"><i></i><i></i><i></i><span>demo.sbaiya.local/flow</span></div>
+      <div class="shot-body"><div class="shot-side">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+      </div><div class="shot-main">
+<div class="shot-row w80"></div>
+<div class="shot-blocks"><b></b><b></b><b></b></div>
+<div class="shot-row"></div>
+      </div></div>
+    </figure><figure class="shot-chart" role="img" aria-label="柱状图：2026 档案 20、已归档 14、缺项待补 6、处理中 6、应参训 960、已完成 588、完成率 61.25%">
+      <div class="shot-chart-hd"><b>各屏跑出来的数</b><span>按屏聚合</span></div>
+      <div class="bars">
+<i style="height:8%"></i>
+<i style="height:8%"></i>
+<i style="height:8%"></i>
+<i style="height:8%"></i>
+<i style="height:100%"></i>
+<i style="height:61%"></i>
+<i style="height:8%"></i>
+      </div>
+      <div class="bar-labels">
+<span>2026 档案 20</span>
+<span>已归档 14</span>
+<span>缺项待补 6</span>
+<span>处理中 6</span>
+<span>应参训 960</span>
+<span>已完成 588</span>
+<span>完成率 61.25%</span>
+      </div>
+    </figure><div class="faux-visual" role="img" aria-label="员工档案归档工作台 场景示意：浮起的关键量与已加载条数">
+      <div class="float f1"><span>2026 档案</span><b>20</b></div>
+      <div class="float f2"><span>已归档</span><b>14</b></div>
+      <div class="float f3"><span>员工档案归档工作台</span><b>已加载 6 条</b></div>
+    </div></div></div></section>
+<section class="band-evidence" id="evidence"><div class="inner"><div class="sec-head"><div><div class="kicker"><i></i>归档对账</div><h2>2026 年 20 份档案，摊成一张对账簿</h2><p>按厂区拆，谁归了、谁缺什么一眼看到</p></div><span class="sec-tag">2026 年度</span></div><div class="ev-table"><div class="ev-head"><b>厂区</b><b>档案数</b><b>已归档</b><b>缺项待补</b><b>缺什么</b></div><div class="ev-row"><span>北京总部</span><span>6</span><span>3</span><span>3</span><span>证明材料</span></div><div class="ev-row"><span>苏州分公司</span><span>5</span><span>5</span><span>0</span><span>—</span></div><div class="ev-row"><span>广州分公司</span><span>4</span><span>3</span><span>1</span><span>证明材料</span></div><div class="ev-row"><span>集团全部</span><span>5</span><span>3</span><span>2</span><span>证明材料</span></div><div class="ev-row"><span>合计</span><span>20</span><span>14</span><span>6</span><span>材料 6／时间 0</span></div></div><p class="ev-note">缺项 6 来自建档中 4 加已更新 2，同一份档案只进一列，不重复计数。</p><p class="ev-concl">归档率、缺项数、缺什么，一张表回答，例会上不用再翻箱。</p></div></section>
+<section class="sec" id="tech"><div class="inner"><div class="sec-head"><div><div class="kicker"><i></i>四部分同源</div><h2>让档案立得住、改得动、问得清</h2><p>业务长在底座上，DSH 随制度改，智能体接核对</p></div><span class="sec-tag">四件事</span></div><div class="ws-grid"><article class="ws-card"><span class="ws-head"><i>底</i>业务长在底座上</span><p class="ws-line">三张表在表单引擎里配，厂区走字典，新开一个厂区只加一个节点；归档越状态走不通；权限分全量／本部门／本人。</p><p class="ws-note">加一栏证明材料类型：改字段，不写代码。</p></article><article class="ws-card"><span class="ws-head"><i>改</i>DSH 让档案随制度改</span><p class="ws-line">学时口径由累计改为完成折算、四列拆分换规则，按新口径重生成页面与取数。</p><p class="ws-note">30／32／36 条已入库数据不重写，历史年度不翻案。</p></article><article class="ws-card"><span class="ws-head"><i>智</i>OCTOP 让核对由智能体接手</span><p class="ws-line">档案字段核对助手挂归档台、完成率学时问答助手挂驾驶舱，只出清单与口径。</p><p class="ws-note">结果由管理员与厂区负责人定论，智能体不写库。</p></article><article class="ws-card"><span class="ws-head"><i>证</i>一人一档能点回原始记录</span><p class="ws-line">每份档案可下钻到课程、章节与逐次校验，学时来源逐条可查。</p><p class="ws-note">150 条校验里通过 120、失败 15、超时 10、待校验 5。</p></article></div><div class="logo-row"><span class="faux-logo" role="img" aria-label="工业制造客户"><span>工业制造客户</span></span><span class="faux-logo" role="img" aria-label="行业客户"><span>行业客户</span></span><span class="faux-logo" role="img" aria-label="等保三级认证"><span>等保三级认证</span></span></div></div></section>
+<section class="tl" id="path"><div class="inner"><div class="sec-head"><div><div class="kicker"><i></i>上线路径</div><h2>先拿一个厂区试，再按年度推开</h2><p>一个年度跑通，再谈四个厂区</p></div><span class="sec-tag">三步</span></div><div class="tl-line" id="tlLine"></div><div class="tl-nodes"><div class="tl-node"><span class="tl-dot"></span><span class="tl-no">第 1 步</span><h3>一个厂区试点</h3><p>导入一个厂区一个年度的档案，跑通四列与预演</p><b>验收：20 份档案四列合计对齐</b></div><div class="tl-node"><span class="tl-dot"></span><span class="tl-no">第 2 步</span><h3>年度归档上线</h3><p>四个厂区按年度归档，缺项拦截与只增补同时可用</p><b>验收：归档 14 份、缺项 6 份口径一致</b></div><div class="tl-node"><span class="tl-dot"></span><span class="tl-no">第 3 步</span><h3>例会与检查用起来</h3><p>驾驶舱与本人档案对内外两用，口径一处</p><b>验收：完成率与达标率同源</b></div></div><p class="tl-note">每步都有可验收的结果物，不达标不进入下一步。</p></div></section>
+<section class="band-cta" id="apply"><div class="cta-in"><h2>让缺项在归档口就被拦下</h2><p>留下厂区与年度，我们按你的档案样本跑一遍四列与预演。</p><p class="mini">一到两个工作日给到对账表与缺项清单。</p><div class="cta-grid"><button class="btn btn-primary" type="button" data-toggle="apply">申请体验<i></i></button><a class="btn btn-line" href="#demo">先看归档台<i></i></a></div></div></section>
+<footer class="site-foot" id="foot"><div class="inner"><div class="foot-grid"><div class="foot-brand"><b>慧点点</b><p class="foot-slogan">AI 原生软件生产与运营平台</p><p class="foot-copy">© 北京苏柏亚科技有限公司</p></div><div><h4>公司总部-北京</h4><p>北京市朝阳区大屯东路金泉广场 9F 电话：010-60935298 / 4006630810</p></div><div><h4>分公司-苏州</h4><p>苏州工业园区唯华路 2 号 电话：0512-52629027</p></div><div><h4>分公司-广州</h4><p>广州市天河区建中路 59 号 302A 电话：18870615623</p></div></div><div class="foot-bottom"><a href="https://beian.mps.gov.cn" target="_blank" rel="noopener">京公网安备 11011502006198号</a> ｜ <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">京ICP备14033798号</a> ｜ <a href="#top">返回首页</a></div></div></footer>
+<div class="dmask" id="applyMask" hidden></div><div class="dialog" id="applySheet" role="dialog" aria-modal="true" aria-label="申请体验" hidden><div class="dialog-head"><b>申请体验</b><button class="btn btn-line" type="button" data-toggle="close">关闭</button></div><form id="applyForm" data-apply-endpoint="http://119.45.33.81/prod-api/api/lc/data-service/visitor_lc_sqsy_submit" data-apply-prefix="【安全培训档案系统】"><div class="field"><label>姓名<em>*</em></label><input name="name" placeholder="怎么称呼您" autocomplete="name"><small></small></div><div class="field"><label>手机号<em>*</em></label><input name="phone" placeholder="11 位手机号" inputmode="numeric"><small></small></div><div class="field"><label>公司名称<em>*</em></label><input name="company" placeholder="单位全称"><small></small></div><div class="field"><label>所属行业</label><select name="industry"><option>请选择</option><option>工业制造</option><option>化工与危化</option><option>建筑与工程</option><option>能源与电力</option><option>集团多厂区企业</option></select></div><div class="field"><label>企业规模</label><select name="scale"><option>请选择</option><option>1000 人以下</option><option>1000~5000 人</option><option>5000~20000 人</option><option>20000 人以上</option></select></div><div class="field"><label>业务场景与需求</label><textarea name="scene" rows="3" placeholder="厂区数量、年度、档案份数与现有归档方式"></textarea></div><p class="form-err" id="applyErr" hidden></p><div class="dialog-foot"><button class="btn btn-primary" id="applySubmit" type="submit">提交申请</button><span class="apply-ok" id="applyOk" hidden>您的申请已提交，工作人员会尽快和您联系</span></div></form></div><div class="toast" id="toast" hidden></div>
+<script>
+
+(function () {
+  'use strict';
+  var d = document;
+  function each(list, fn) { for (var i = 0; i < list.length; i += 1) { fn(list[i], i); } }
+  function on(el, type, fn) { if (el) { el.addEventListener(type, fn); } }
+
+  /* ---- 顶部导航：滚动 >80px 转白玻璃 ---- */
+  var head = d.getElementById('siteHead');
+  if (head) {
+    var ticking = false;
+    function syncHead() {
+      var y = window.pageYOffset || d.documentElement.scrollTop || 0;
+      head.classList.toggle('scrolled', y > 80);
+      ticking = false;
+    }
+    on(window, 'scroll', function () {
+      if (ticking) { return; }
+      ticking = true;
+      if (window.requestAnimationFrame) { window.requestAnimationFrame(syncHead); }
+      else { window.setTimeout(syncHead, 60); }
+    });
+    syncHead();
+  }
+
+  /* ---- 下拉关闭：点空白处收起 ---- */
+  function closeMenus() {
+    each(d.querySelectorAll('.nav-item'), function (item) {
+      item.classList.remove('on');
+      var btn = item.querySelector('.nav-link');
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  each(d.querySelectorAll('.nav-item'), function (item) {
+    var btn = item.querySelector('.nav-link');
+    on(btn, 'click', function (e) {
+      e.stopPropagation();
+      var opened = item.classList.contains('on');
+      closeMenus();
+      if (!opened) {
+        item.classList.add('on');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  on(d, 'click', closeMenus);
+
+  /* ---- PC 汉堡抽屉（<1100px） ---- */
+  var burger = d.getElementById('headBurger');
+  var drawer = d.getElementById('headDrawer');
+  var drawerMask = d.getElementById('headMask');
+  function setDrawer(open) {
+    if (!drawer) { return; }
+    drawer.hidden = !open;
+    if (drawerMask) { drawerMask.hidden = !open; }
+    if (burger) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+  on(burger, 'click', function () { setDrawer(!!drawer && drawer.hidden); });
+  on(drawerMask, 'click', function () { setDrawer(false); });
+  each(drawer ? drawer.querySelectorAll('a') : [], function (a) { on(a, 'click', function () { setDrawer(false); }); });
+
+  /* ---- 手机版抽屉 ---- */
+  var mDrawer = d.getElementById('drawer');
+  var mMask = d.getElementById('drawerMask');
+  function setMDrawer(open) {
+    if (!mDrawer) { return; }
+    mDrawer.classList.toggle('on', open);
+    if (mMask) { mMask.hidden = !open; }
+    if (burger) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+  on(d.getElementById('burger'), 'click', function () { setMDrawer(!(mDrawer && mDrawer.classList.contains('on'))); });
+  on(mMask, 'click', function () { setMDrawer(false); });
+  each(mDrawer ? mDrawer.querySelectorAll('a') : [], function (a) { on(a, 'click', function () { setMDrawer(false); }); });
+
+  /* ---- 申请体验模态：window.openApply() 是唯一入口 ---- */
+  function setOpen(open) {
+    var mask = d.getElementById('applyMask');
+    var sheet = d.getElementById('applySheet');
+    if (mask) { mask.hidden = !open; }
+    if (sheet) { sheet.hidden = !open; }
+    d.documentElement.style.overflow = open ? 'hidden' : '';
+    setDrawer(false);
+    setMDrawer(false);
+    if (!open) { return; }
+    var okNode = d.getElementById('applyOk');
+    var errNode = d.getElementById('applyErr');
+    if (okNode) { okNode.hidden = true; }
+    if (errNode) { errNode.hidden = true; }
+    each(d.querySelectorAll('#applyForm .field.bad'), function (box) { box.classList.remove('bad'); });
+    each(d.querySelectorAll('#applyForm small'), function (small) { small.textContent = ''; });
+    var first = d.querySelector('#applyForm input[name="name"]');
+    if (first) { first.focus(); }
+  }
+  window.openApply = function () { setOpen(true); };
+  each(d.querySelectorAll('[data-toggle="apply"]'), function (el) { on(el, 'click', function () { setOpen(true); }); });
+  each(d.querySelectorAll('[data-toggle="close"]'), function (el) { on(el, 'click', function () { setOpen(false); }); });
+  on(d.getElementById('applyMask'), 'click', function () { setOpen(false); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); } });
+
+  /* ---- 锚点滚动 ---- */
+  each(d.querySelectorAll('[data-jump]'), function (el) {
+    on(el, 'click', function () {
+      var target = d.getElementById(el.getAttribute('data-jump'));
+      if (target && target.scrollIntoView) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* ---- 申请表单：端点与请求头照 10-3 附录 ---- */
+  var form = d.getElementById('applyForm');
+  on(form, 'submit', function (e) {
+    e.preventDefault();
+    var errs = [], okEl = d.getElementById('applyOk'), errEl = d.getElementById('applyErr');
+    each(form.querySelectorAll('.field'), function (field) {
+      field.classList.remove('bad');
+      var input = field.querySelector('input, textarea');
+      var small = field.querySelector('small');
+      if (!input) { return; }
+      var required = ['name', 'phone', 'company'].indexOf(input.name) >= 0;
+      var value = (input.value || '').trim();
+      var bad = required && !value;
+      if (input.name === 'phone' && value && !/^1[3-9]\d{9}$/.test(value)) { bad = true; }
+      if (bad) {
+        field.classList.add('bad');
+        if (small) { small.textContent = input.name === 'phone' ? '手机号格式不对' : '必填'; }
+        errs.push(input.name);
+      }
+    });
+    if (errs.length) {
+      if (errEl) { errEl.hidden = false; errEl.textContent = '请补全必填项后再提交'; }
+      if (okEl) { okEl.hidden = true; }
+      return;
+    }
+    if (errEl) { errEl.hidden = true; }
+    var btn = d.getElementById('applySubmit');
+    var label = btn ? btn.textContent : '提交申请';
+    var endpoint = form.getAttribute('data-apply-endpoint') || '';
+    var prefix = form.getAttribute('data-apply-prefix') || '';
+    var settled = false;
+    function settle(ok) {
+      if (settled) { return; }
+      settled = true;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (ok) {
+        if (okEl) { okEl.hidden = false; }
+        each(form.querySelectorAll('input, textarea'), function (input) { input.value = ''; });
+        return;
+      }
+      if (okEl) { okEl.hidden = true; }
+      if (errEl) { errEl.hidden = false; errEl.textContent = '提交失败，请稍后重试或致电 010-60935298 / 4006630810'; }
+    }
+    if (!endpoint || !window.fetch) { settle(false); return; }
+    var name = (form.elements.name.value || '').trim();
+    var mobile = (form.elements.phone.value || '').trim();
+    var company = (form.elements.company.value || '').trim();
+    var industry = form.elements.industry.value === '请选择' ? '' : form.elements.industry.value;
+    var scale = form.elements.scale.value === '请选择' ? '' : form.elements.scale.value;
+    var summary = prefix + (form.elements.scene.value || '').trim();
+    if (btn) { btn.disabled = true; btn.textContent = '提交中'; }
+    window.fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-App-Id': 'kxltki' },
+      body: JSON.stringify({
+        name: name, mobile: mobile, company: company, industry: industry, scale: scale, summary: summary,
+        title: name, sq_mobile: mobile, sq_company: company, category_id: industry, sq_scale: scale
+      })
+    }).then(function (res) { return res.json(); })
+      .then(function (out) { settle(!!out && Number(out.code) === 200); })
+      .catch(function () { settle(false); });
+  });
+
+  /* ---- HERO canvas：48px 网格 + 54 光点 + 鼠标 ±10px 视差（DPR 上限 2） ---- */
+  (function () {
+    var canvas = d.getElementById('heroCanvas');
+    if (!canvas || !canvas.getContext) { return; }
+    var ctx = canvas.getContext('2d');
+    var host = canvas.parentNode;
+    var W = 0, H = 0, dpr = 1, points = [], raf = null;
+    var mouse = { x: 0, y: 0 };
+    function reset() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = host.clientWidth || 1;
+      H = host.clientHeight || 1;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      points = [];
+      for (var i = 0; i < 54; i += 1) {
+        points.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.6 + Math.random() * 1.8,
+          v: 0.12 + Math.random() * 0.35
+        });
+      }
+      mouse.x = W / 2;
+      mouse.y = H / 2;
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var ox = (mouse.x / (W || 1) - 0.5) * 10;
+      var oy = (mouse.y / (H || 1) - 0.5) * 10;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      var gx = ox % 48, gy = oy % 48, x, y, i, p;
+      for (x = gx; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (y = gy; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      for (i = 0; i < points.length; i += 1) {
+        p = points[i];
+        p.y -= p.v;
+        if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+        var dx = p.x - mouse.x, dy = p.y - mouse.y;
+        var near = Math.sqrt(dx * dx + dy * dy) < 90;
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(120,220,255,' + (near ? 0.65 : (0.2 + (i % 7) * 0.06)).toFixed(2) + ')';
+        ctx.arc(p.x + ox, p.y + oy, p.r * (near ? 1.6 : 1), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function tick() { draw(); raf = window.requestAnimationFrame(tick); }
+    function play() { if (!raf) { raf = window.requestAnimationFrame(tick); } }
+    function pause() { if (raf) { window.cancelAnimationFrame(raf); raf = null; } }
+    function onMove(e) {
+      var rect = canvas.getBoundingClientRect();
+      var touch = e.touches && e.touches[0];
+      var cx = touch ? touch.clientX : e.clientX;
+      var cy = touch ? touch.clientY : e.clientY;
+      if (typeof cx !== 'number' || typeof cy !== 'number') { return; }
+      mouse.x = cx - rect.left;
+      mouse.y = cy - rect.top;
+    }
+    reset();
+    draw();
+    on(d, 'mousemove', onMove);
+    on(d, 'touchmove', onMove);
+    on(window, 'resize', function () { reset(); draw(); });
+    d.addEventListener('visibilitychange', function () { if (d.hidden) { pause(); } else { play(); } });
+    if (window.IntersectionObserver) {
+      new window.IntersectionObserver(function (entries) {
+        each(entries, function (entry) { if (entry.isIntersecting) { play(); } else { pause(); } });
+      }, { threshold: 0 }).observe(host);
+    } else {
+      play();
+    }
+  }());
+
+  /* ---- HERO 白窗：1.6s/步，播放/暂停，点页签即切 ---- */
+  (function () {
+    var win = d.getElementById('mockWindow');
+    if (!win) { return; }
+    var tabs = [].slice.call(win.querySelectorAll('.mock-tab'));
+    var screens = [].slice.call(win.querySelectorAll('.mock-screen'));
+    var url = win.querySelector('[data-mock-url]');
+    var prog = win.querySelector('[data-mock-prog]');
+    var play = d.getElementById('mockPlay');
+    var index = 0, timer = null, playing = true;
+    function paint() {
+      each(tabs, function (tab, k) { tab.classList.toggle('on', k === index); });
+      each(screens, function (screen, k) { screen.hidden = k !== index; });
+      if (url && tabs[index]) { url.textContent = 'demo.sbaiya.local/' + tabs[index].getAttribute('data-skey'); }
+      if (prog && tabs.length) { prog.style.width = ((index + 1) / tabs.length * 100) + '%'; }
+    }
+    function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (!playing || tabs.length < 2) { return; }
+      timer = window.setInterval(function () { index = (index + 1) % tabs.length; paint(); }, 1600);
+    }
+    each(tabs, function (tab, k) { on(tab, 'click', function () { index = k; paint(); start(); }); });
+    on(play, 'click', function () {
+      playing = !playing;
+      play.classList.toggle('on', !playing);
+      play.setAttribute('aria-pressed', playing ? 'false' : 'true');
+      play.setAttribute('aria-label', playing ? '暂停演示' : '播放演示');
+      if (playing) { start(); } else { stop(); }
+    });
+    win.addEventListener('mouseenter', stop);
+    win.addEventListener('mouseleave', start);
+    paint();
+    start();
+  }());
+
+  /* ---- 演示台：12s/屏自动轮播，hover 停、离开起，点页签即切 ---- */
+  (function () {
+    var frame = d.getElementById('stageFrame');
+    if (!frame) { return; }
+    var host = frame.closest ? frame.closest('section') : null;
+    var tabs = [].slice.call((host || d).querySelectorAll('.stage-tab'));
+    var panels = [].slice.call(frame.querySelectorAll('.sv-app'));
+    var urlEl = frame.querySelector('[data-url]'), prog = frame.querySelector('[data-prog]');
+    var count = frame.querySelector('[data-count]'), index = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paint() {
+      each(tabs, function (tab, k) { tab.setAttribute('aria-selected', k === index ? 'true' : 'false'); });
+      each(panels, function (panel, k) { panel.hidden = k !== index; });
+      if (urlEl && tabs[index]) { urlEl.textContent = 'demo.sbaiya.local/' + tabs[index].getAttribute('data-scene'); }
+      if (count) { count.textContent = '场景 ' + (index + 1) + ' / ' + tabs.length + ' · 自动演示中'; }
+      if (prog && tabs.length) { prog.style.width = ((index + 1) / tabs.length * 100) + '%'; }
+    }
+    function go(next) { index = (next + tabs.length) % tabs.length; paint(); }
+    function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+    function start() {
+      if (reduce) { return; }
+      stop();
+      timer = window.setInterval(function () { go(index + 1); }, 12000);
+    }
+    each(tabs, function (tab, k) { on(tab, 'click', function () { go(k); stop(); }); });
+    on(frame.querySelector('[data-replay]'), 'click', function () { go(index); start(); });
+    on(frame.querySelector('[data-full]'), 'click', function () {
+      if (d.fullscreenElement) { d.exitFullscreen(); }
+      else if (frame.requestFullscreen) { frame.requestFullscreen().catch(function () {}); }
+      else { frame.style.cssText += ';position:fixed;inset:0;z-index:130;border-radius:0'; }
+    });
+    frame.addEventListener('mouseenter', stop);
+    frame.addEventListener('mouseleave', start);
+    paint();
+    start();
+  }());
+}());
+
+</script>
+</body>
+</html>

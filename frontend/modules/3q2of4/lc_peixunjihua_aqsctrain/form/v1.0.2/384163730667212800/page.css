@@ -1,0 +1,551 @@
+
+.card-header[data-v-f5d40136] {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+
+/* ===== 卡片式页签（样式对齐通用工作台的 wb-nav-item 卡片） ===== */
+.lc-form-tab-layout[data-v-f5d40136] { display: flex; align-items: flex-start;
+}
+.lc-form-tab-layout.is-vertical .lc-form-tab-nav[data-v-f5d40136] { width: 220px; min-width: 220px; display: flex; flex-direction: column;
+}
+.lc-form-tab-layout.is-vertical.is-reverse[data-v-f5d40136] { flex-direction: row-reverse;
+}
+.lc-form-tab-layout.is-horizontal[data-v-f5d40136] { flex-direction: column;
+}
+.lc-form-tab-layout.is-horizontal .lc-form-tab-nav[data-v-f5d40136] { width: 100%; display: flex; flex-wrap: wrap;
+}
+.lc-form-tab-content[data-v-f5d40136] { flex: 1; min-width: 0;
+}
+.lc-nav-item[data-v-f5d40136] { display: flex; align-items: center; height: 44px; padding: 0 14px; margin: 4px 6px; border-radius: 8px;
+  cursor: pointer; color: #606266; border: 1px solid #ebeef5; background: #fff; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04); transition: all .2s;
+}
+.lc-nav-item > span[data-v-f5d40136] { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lc-nav-item[data-v-f5d40136]:hover { background: #eef4ff; border-color: #409eff;
+}
+.lc-nav-item.active[data-v-f5d40136] { background: #dbeafe; border-color: #409eff; font-weight: 600; box-shadow: 0 0 0 2px rgba(64,158,255,.25);
+}
+.lc-nav-group[data-v-f5d40136] { margin: 6px 4px;
+}
+.lc-nav-group-title[data-v-f5d40136] { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 14px;
+  border-radius: 8px; background: #f0f5ff; border: 1px solid #d6e4ff; cursor: pointer; font-weight: 600; color: #606266;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06); margin: 4px 0;
+}
+.lc-nav-group-title[data-v-f5d40136]:hover { background: #dbeafe; border-color: #409eff;
+}
+.lc-nav-group-body[data-v-f5d40136] { padding: 4px 0 4px 4px;
+}
+.lc-nav-caret[data-v-f5d40136] { font-size: 12px; color: #909399;
+}
+
+
+/* 表格边框表单：灰底标签格 + 白底控件格（对齐 LcForm） */
+.lc-table-form[data-v-f5d40136] {
+  border: 1px solid #e4e7ed;
+  border-bottom: none;
+  border-right: none;
+  background: #fff;
+}
+.lc-table-form[data-v-f5d40136] .el-row {
+  margin: 0 !important;
+}
+.lc-table-form[data-v-f5d40136] .el-row > .el-col {
+  padding: 0 !important;
+  border-right: 1px solid #e4e7ed;
+  border-bottom: 1px solid #e4e7ed;
+}
+.lc-table-form[data-v-f5d40136] .el-form-item {
+  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
+.lc-table-form[data-v-f5d40136] .el-form-item__label {
+  background: #f5f7fa;
+  border-right: 1px solid #e4e7ed;
+  color: #606266;
+  font-weight: 400;
+  padding: 12px 12px;
+  line-height: 1.5;
+  height: auto !important;
+  min-height: 48px;
+  white-space: normal;
+  text-align: right;
+  justify-content: flex-end;
+  align-items: center;
+  box-sizing: border-box;
+}
+.lc-table-form[data-v-f5d40136] .el-form-item__content {
+  background: #fff;
+  padding: 8px 12px;
+  line-height: normal;
+  align-items: center;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.lc-table-form[data-v-f5d40136] .el-input,
+.lc-table-form[data-v-f5d40136] .el-select,
+.lc-table-form[data-v-f5d40136] .el-cascader,
+.lc-table-form[data-v-f5d40136] .el-date-editor,
+.lc-table-form[data-v-f5d40136] .el-textarea {
+  width: 100%;
+}
+.el-form-item.is-vertical[data-v-f5d40136] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.el-form-item.is-vertical .el-form-item__label[data-v-f5d40136] {
+  text-align: left;
+  justify-content: flex-start;
+  border-right: none;
+  border-bottom: 1px solid #e4e7ed;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.el-form-item.is-vertical .el-form-item__content[data-v-f5d40136] {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0 !important;
+}
+.el-form-item.is-vertical[data-v-f5d40136] .editor,
+.el-form-item.is-vertical[data-v-f5d40136] .ql-toolbar,
+.el-form-item.is-vertical[data-v-f5d40136] .ql-container,
+.el-form-item.is-vertical[data-v-f5d40136] .w-e-text-container,
+.el-form-item.is-vertical[data-v-f5d40136] .w-e-toolbar {
+  width: 100% !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.editor-content-view[data-v-f5d40136] {
+  padding: 10px 15px;
+  min-height: 100px;
+  width: 100%;
+  box-sizing: border-box;
+}
+/* ===== 正文富文本增强（Quill 编辑器产物）：补齐编辑器内容类样式，使字号/对齐/缩进/字体/颜色/列表/代码块等格式在只读模式下正常呈现 ===== */
+.editor-content-view[data-v-f5d40136] a {
+  color: #2d5fa8;
+  text-decoration: underline;
+}
+.editor-content-view[data-v-f5d40136] blockquote {
+  border-left: 4px solid #ccc;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+.editor-content-view[data-v-f5d40136] pre {
+  margin: 5px 0;
+  padding: 5px 10px;
+  background-color: #23241f;
+  color: #f8f8f2;
+  border-radius: 3px;
+  font-family: Monaco, Courier New, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.editor-content-view[data-v-f5d40136] .ql-size-small { font-size: 0.75em;
+}
+.editor-content-view[data-v-f5d40136] .ql-size-large { font-size: 1.5em;
+}
+.editor-content-view[data-v-f5d40136] .ql-size-huge { font-size: 2.5em;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-serif { font-family: Georgia, Times New Roman, serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-monospace { font-family: Monaco, Courier New, monospace;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-songti { font-family: "SimSun", "宋体", "Songti SC", serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-fangsong { font-family: "FangSong", "仿宋", "STFangsong", serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-kaiti { font-family: "KaiTi", "楷体", "STKaiti", serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-heiti { font-family: "SimHei", "黑体", "Heiti SC", sans-serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-font-yahei { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif;
+}
+.editor-content-view[data-v-f5d40136] .ql-align-center { text-align: center;
+}
+.editor-content-view[data-v-f5d40136] .ql-align-right { text-align: right;
+}
+.editor-content-view[data-v-f5d40136] .ql-align-justify { text-align: justify;
+}
+/* 列表（Quill 2：ol + li[data-list]，符号由 li 内 span.ql-ui 伪元素承载） */
+.editor-content-view[data-v-f5d40136] ol,
+.editor-content-view[data-v-f5d40136] ul {
+  padding-left: 1.5em;
+}
+.editor-content-view[data-v-f5d40136] li[data-list] {
+  list-style-type: none;
+  padding-left: 1.5em;
+  position: relative;
+  counter-reset: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list] > .ql-ui::before {
+  display: inline-block;
+  margin-left: -1.5em;
+  margin-right: 0.3em;
+  text-align: right;
+  white-space: nowrap;
+  width: 1.2em;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="bullet"] > .ql-ui::before { content: '\2022';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="checked"] > .ql-ui::before { content: '\2611';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="unchecked"] > .ql-ui::before { content: '\2610';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"] { counter-increment: list-0;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"] > .ql-ui::before { content: counter(list-0, decimal) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-1 { counter-increment: list-1; counter-reset: list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-1 > .ql-ui::before { content: counter(list-1, lower-alpha) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-2 { counter-increment: list-2; counter-reset: list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-2 > .ql-ui::before { content: counter(list-2, lower-roman) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-3 { counter-increment: list-3; counter-reset: list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-3 > .ql-ui::before { content: counter(list-3, decimal) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-4 { counter-increment: list-4; counter-reset: list-5 list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-4 > .ql-ui::before { content: counter(list-4, lower-alpha) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-5 { counter-increment: list-5; counter-reset: list-6 list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-5 > .ql-ui::before { content: counter(list-5, lower-roman) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-6 { counter-increment: list-6; counter-reset: list-7 list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-6 > .ql-ui::before { content: counter(list-6, decimal) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-7 { counter-increment: list-7; counter-reset: list-8 list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-7 > .ql-ui::before { content: counter(list-7, lower-alpha) '. ';
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-8 { counter-increment: list-8; counter-reset: list-9;
+}
+.editor-content-view[data-v-f5d40136] li[data-list="ordered"].ql-indent-8 > .ql-ui::before { content: counter(list-8, lower-roman) '. ';
+}
+/* 缩进（li 的 padding 规则须保持在 li[data-list] 基础规则之后，避免被基础 padding 覆盖） */
+.editor-content-view[data-v-f5d40136] .ql-indent-1 { padding-left: 3em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-2 { padding-left: 6em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-3 { padding-left: 9em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-4 { padding-left: 12em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-5 { padding-left: 15em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-6 { padding-left: 18em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-7 { padding-left: 21em;
+}
+.editor-content-view[data-v-f5d40136] .ql-indent-8 { padding-left: 24em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-1 { padding-left: 4.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-2 { padding-left: 7.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-3 { padding-left: 10.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-4 { padding-left: 13.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-5 { padding-left: 16.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-6 { padding-left: 19.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-7 { padding-left: 22.5em;
+}
+.editor-content-view[data-v-f5d40136] li.ql-indent-8 { padding-left: 25.5em;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-white { color: #fff;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-red { color: #e60000;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-orange { color: #f90;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-yellow { color: #ff0;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-green { color: #008a00;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-blue { color: #06c;
+}
+.editor-content-view[data-v-f5d40136] .ql-color-purple { color: #93f;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-black { background-color: #000;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-red { background-color: #e60000;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-orange { background-color: #f90;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-yellow { background-color: #ff0;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-green { background-color: #008a00;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-blue { background-color: #06c;
+}
+.editor-content-view[data-v-f5d40136] .ql-bg-purple { background-color: #93f;
+}
+.editor-content-view[data-v-f5d40136] .ql-video { display: block; max-width: 100%;
+}
+.editor-content-view[data-v-f5d40136] .ql-video.ql-align-center { margin: 0 auto;
+}
+.editor-content-view[data-v-f5d40136] .ql-video.ql-align-right { margin: 0 0 0 auto;
+}
+/* 代码块（Quill 2：div.ql-code-block-container 深色底） */
+.editor-content-view[data-v-f5d40136] .ql-code-block-container {
+  margin: 5px 0;
+  padding: 5px 10px;
+  background-color: #23241f;
+  color: #f8f8f2;
+  border-radius: 3px;
+  font-family: Monaco, Courier New, monospace;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.form-footer-actions[data-v-f5d40136] {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* 字段分组标题（说明字段） */
+.lc-table-form[data-v-f5d40136] .form-group-col {
+  padding: 0 !important;
+}
+.form-group-header[data-v-f5d40136] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 16px;
+  background: linear-gradient(90deg, #eef3fb 0%, #f5f8fc 100%);
+  position: relative;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.form-group-bar[data-v-f5d40136] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #409eff;
+}
+.form-group-icon[data-v-f5d40136] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #409eff;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+.form-group-icon i[data-v-f5d40136] {
+  color: #fff;
+  font-size: 14px;
+}
+.form-group-title[data-v-f5d40136] {
+  font-size: 14px;
+  font-weight: 600;
+  color: #303133;
+  line-height: 1.5;
+}
+.lc-table-form > .form-group-header[data-v-f5d40136] {
+  border-bottom: 1px solid #e4e7ed;
+}
+
+/* 左右分组布局 */
+.lc-form-layout[data-v-f5d40136] {
+  display: flex;
+  min-height: 300px;
+}
+.lc-form-sidebar[data-v-f5d40136] {
+  width: 280px;
+  min-width: 280px;
+  background: #fff;
+  border-right: 1px solid #e4e7ed;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.stage-nav[data-v-f5d40136] {
+  padding: 16px;
+}
+.stage-card[data-v-f5d40136] {
+  background: #f0f2f5;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+.stage-card[data-v-f5d40136]:hover {
+  background: #e6f0ff;
+}
+.stage-card.active[data-v-f5d40136] {
+  background: linear-gradient(135deg, #d9534f, #c9302c);
+  color: #fff;
+}
+.stage-card .card-header[data-v-f5d40136] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.stage-name[data-v-f5d40136] {
+  font-size: 14px;
+  font-weight: 500;
+}
+.stage-card .badge[data-v-f5d40136] {
+  background: #e6a23c;
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.lc-form-content[data-v-f5d40136] {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+/* 左侧导航树面板 */
+.left-nav-panel[data-v-f5d40136] {
+  padding: 16px;
+}
+.nav-title[data-v-f5d40136] {
+  font-size: 14px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-title i[data-v-f5d40136] {
+  font-size: 16px;
+  color: #409eff;
+}
+
+/* 阶段节点（卡片式，样式对齐通用工作台的分组标题） */
+.phase-node[data-v-f5d40136] {
+  margin-bottom: 8px;
+}
+.phase-header[data-v-f5d40136] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 4px 0;
+  border-radius: 8px;
+  background: #f0f5ff;
+  border: 1px solid #d6e4ff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.phase-header[data-v-f5d40136]:hover {
+  background: #dbeafe;
+  border-color: #409eff;
+}
+.phase-node.active .phase-header[data-v-f5d40136] {
+  background: #dbeafe;
+  border-color: #409eff;
+}
+.phase-node.active .phase-name[data-v-f5d40136] {
+  color: #409eff;
+}
+.phase-left[data-v-f5d40136] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.phase-icon[data-v-f5d40136] {
+  font-size: 16px;
+}
+.phase-name[data-v-f5d40136] {
+  font-size: 14px;
+  font-weight: 600;
+  color: #606266;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phase-tag[data-v-f5d40136] {
+  margin-left: 4px;
+}
+.expand-icon[data-v-f5d40136] {
+  font-size: 12px;
+  color: #909399;
+  transition: transform 0.3s;
+}
+.expand-icon.expanded[data-v-f5d40136] {
+  transform: rotate(90deg);
+}
+
+/* 步骤列表（卡片式，样式对齐通用工作台的 wb-nav-item） */
+.step-list[data-v-f5d40136] {
+  padding: 4px 0 4px 4px;
+}
+.step-node[data-v-f5d40136] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #606266;
+  background: #fff;
+  border: 1px solid #ebeef5;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s;
+}
+.step-node[data-v-f5d40136]:hover {
+  background: #eef4ff;
+  border-color: #409eff;
+}
+.step-node.active[data-v-f5d40136] {
+  background: #dbeafe;
+  border-color: #409eff;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.25);
+}
+.step-left[data-v-f5d40136] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.step-icon[data-v-f5d40136] {
+  font-size: 14px;
+  color: #606266;
+}
+.step-name[data-v-f5d40136] {
+  font-size: 13px;
+  color: #606266;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

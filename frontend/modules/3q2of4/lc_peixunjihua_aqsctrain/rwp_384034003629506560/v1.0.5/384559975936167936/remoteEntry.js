@@ -1,0 +1,10 @@
+// remoteEntry.js for rwp_384034003629506560@v1.0.5
+const get = async (module) => {
+    if (module === './Page') {
+        const m = await import('./page.js');
+        return () => m.default || m;
+    }
+    throw new Error('Module ' + module + ' not found');
+};
+const init = () => {};
+export { get, init };

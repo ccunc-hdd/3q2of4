@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "appKey": "3q2of4",
+  "sanitizedAt": "2026-12-07 14:56:12",
+  "sql": "database/3q2of4.sql",
+  "before": {
+    "api_key": 1,
+    "db_password": 3,
+    "share_token": 5,
+    "share_url": 4,
+    "config_password": 1,
+    "config_remark": 1,
+    "sms_account": 1,
+    "user_password": 7,
+    "pwd_update_date": 2
+  },
+  "after": [],
+  "filesChanged": [
+    "database/3q2of4.sql"
+  ],
+  "placeholders": {
+    "apiKey": "MOCK_API_KEY_PLACEHOLDER",
+    "dbPassword": "MOCK_DB_PASSWORD_PLACEHOLDER",
+    "shareToken": "MOCK_SHARE_TOKEN_PLACEHOLDER",
+    "userPassword": "MOCK_USER_PASSWORD_PLACEHOLDER",
+    "initPassword": "MOCK_INIT_PASSWORD_PLACEHOLDER",
+    "mcpSecret": "MOCK_MCP_SECRET_PLACEHOLDER",
+    "smsAccount": "MOCK_SMS_ACCOUNT",
+    "smsPassword": "MOCK_SMS_PASSWORD",
+    "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
+  },
+  "note": "MOCK_* 均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+}
