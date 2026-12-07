@@ -23,27 +23,12 @@
     "modulesFileCount": 744,
     "modulesTreeSha256": "d47a4c7c61a15d36dab66b1de78da5f34dced757873936e4098533ffecc7be83"
   },
-  "generatedAt": "2026-12-07T14:57:38+0800",
+  "generatedAt": "2026-12-07T15:05:25+0800",
   "files": [
     {
       "path": "README.md",
       "sizeBytes": 16434,
       "sha256": "9978c4f290130e14f1c4d983ba317b3f7576581f822a5e5f0c961c637c83e2a1"
-    },
-    {
-      "path": "_export/3q2of4.zip",
-      "sizeBytes": 5175693,
-      "sha256": "45422be91727f34be1e7a629b0dae82ddfb35fb88d5af88828510129134f5c6c"
-    },
-    {
-      "path": "_export/unpacked/3q2of4.sql",
-      "sizeBytes": 30577275,
-      "sha256": "232774e7e68806eb41773a53512859db4715f5748906e6b24376bdf21e4bb5e3"
-    },
-    {
-      "path": "_export/unpacked/app_manifest.json",
-      "sizeBytes": 190,
-      "sha256": "e211fdf93beae4494eb045e53a8e81cc917472c219489af3db2952d16b6ff809"
     },
     {
       "path": "app_manifest.json",
@@ -3843,7 +3828,7 @@
     {
       "path": "项目信息.json",
       "sizeBytes": 3396,
-      "sha256": "7e6b48b3d5175005d80b1c32c3bfc2c82721c269f34c7ebf9fc12ef0a568f296"
+      "sha256": "1970b3ce59a7e27640e6c5a4494e30cc6b1427e56daafa153bd10c6114c09004"
     }
   ]
 }
