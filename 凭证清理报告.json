@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "appKey": "3q2of4",
-  "sanitizedAt": "2026-12-07 14:56:12",
+  "sanitizedAt": "2026-12-08 21:43:35",
   "sql": "database/3q2of4.sql",
   "before": {
     "api_key": 1,
@@ -11,6 +11,7 @@
     "config_password": 1,
     "config_remark": 1,
     "sms_account": 1,
+    "sms_password": 1,
     "user_password": 7,
     "pwd_update_date": 2
   },
@@ -29,5 +30,5 @@
     "smsPassword": "MOCK_SMS_PASSWORD",
     "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
   },
-  "note": "MOCK_* 均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+  "note": "MOCK_*（含短信平台账号/密码）均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
 }

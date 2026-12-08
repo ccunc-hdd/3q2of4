@@ -13,11 +13,13 @@
   "branch": "master",
   "projectFolder": "3q2of4",
   "version": "1.0.0",
-  "releaseTime": "2026-12-07 15:05:24",
+  "license": "MIT",
+  "licenseFile": "LICENSE",
+  "releaseTime": "2026-12-08 21:47:08",
   "provider": "北京苏柏亚科技有限公司",
-  "industry": "工业制造",
+  "industry": "工业制造 / 安全生产 / 集团型多厂区企业",
   "summary": "AI 企业网络培训平台：课程、计划、在线学习与培训档案共用一套课程与一套学时口径，支持多厂区复制。",
-  "description": "AI 企业网络培训平台：面向集团多厂区企业，覆盖课程资源、培训计划、学习中心、培训档案 4 个业务子系统与 1 个页面型统计分析子系统，13 个模块、63 个页面把建课、编计划、圈名单、在线学习、防挂机校验、一人一档与完成率学时串成一条到人的链；学时只认校验通过的有效播放，归档只增补不覆盖；8 个智能体伴随页面做编排建议、名单核对与学时问答，只读不写、人工确认。基于慧点点底座与 DSH/OCTOP，零代码可配置。本仓库只含应用包，需与 ccunc-hdd/AIcode 的 dev 分支合并运行。",
+  "description": "企业网络培训平台：面向集团多厂区的 AI 原生安全与岗位培训系统，覆盖课程资源、培训计划、学习中心、培训档案与统计分析 5 个子系统、13 个模块，以一套课程主数据与一套学时口径打通建课、下达、学习、校验、档案与完成率；支持防挂机校验与 8 个伴随式智能体。基于慧点点低代码底座 + DSH + OCTOP。本仓库只含应用包，需与开源平台 ccunc-hdd/AIcode 的 dev 分支合并后运行。产品页：http://119.45.33.81/libs/3q2of4/index.html",
   "credentials": {
     "sanitized": true,
     "report": "凭证清理报告.json",
@@ -32,7 +34,7 @@
       "smsPassword": "MOCK_SMS_PASSWORD",
       "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
     },
-    "note": "MOCK_* 均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+    "note": "MOCK_*（含短信平台账号/密码）均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
   },
   "database": {
     "file": "database/3q2of4.sql",

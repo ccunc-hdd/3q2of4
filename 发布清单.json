@@ -8,14 +8,14 @@
     "appKey": "3q2of4",
     "appName": "企业网络培训平台",
     "industryField": "enterprise_it",
-    "exportTime": "2026-12-07 14:55:15",
+    "exportTime": "2026-12-08 21:43:07",
     "dbType": "mysql",
     "schemaVersion": "v1.4"
   },
   "database": {
     "file": "database/3q2of4.sql",
-    "sizeBytes": 30578596,
-    "sha256": "7fbd71e8dbecce83d5e62645e2849ecbbd82466d7e0b96eeea07e116bac63471"
+    "sizeBytes": 30682105,
+    "sha256": "77cba2c218c760bff37d5ebf447fdb2a923e774ce1c9b6de069cd69c3a15321c"
   },
   "frontend": {
     "root": "frontend",
@@ -23,22 +23,27 @@
     "modulesFileCount": 744,
     "modulesTreeSha256": "d47a4c7c61a15d36dab66b1de78da5f34dced757873936e4098533ffecc7be83"
   },
-  "generatedAt": "2026-12-07T15:05:25+0800",
+  "generatedAt": "2026-12-08T21:47:09+0800",
   "files": [
     {
+      "path": "LICENSE",
+      "sizeBytes": 1090,
+      "sha256": "571725696f0247f9219dff276098d5422ab42fad8dfb282253904d96e907b8d0"
+    },
+    {
       "path": "README.md",
-      "sizeBytes": 16434,
-      "sha256": "9978c4f290130e14f1c4d983ba317b3f7576581f822a5e5f0c961c637c83e2a1"
+      "sizeBytes": 15592,
+      "sha256": "e8716d2dddb005241ef1a7fde9108ee5fb1f81e40237cfdc5d9c32a8c169c99a"
     },
     {
       "path": "app_manifest.json",
       "sizeBytes": 190,
-      "sha256": "e211fdf93beae4494eb045e53a8e81cc917472c219489af3db2952d16b6ff809"
+      "sha256": "d37d7ae777097eb4e4b18fc9fb3963e77eeb056c20ca68b6faacc7f201afcbf3"
     },
     {
       "path": "database/3q2of4.sql",
-      "sizeBytes": 30578596,
-      "sha256": "7fbd71e8dbecce83d5e62645e2849ecbbd82466d7e0b96eeea07e116bac63471"
+      "sizeBytes": 30682105,
+      "sha256": "77cba2c218c760bff37d5ebf447fdb2a923e774ce1c9b6de069cd69c3a15321c"
     },
     {
       "path": "frontend/landing/3q2of4/01/index.html",
@@ -82,13 +87,13 @@
     },
     {
       "path": "frontend/landing/3q2of4/index.html",
-      "sizeBytes": 131268,
-      "sha256": "581d6d97c959852a6e802753983c34a43fd68110e40c79db5bd7a307539c77af"
+      "sizeBytes": 131221,
+      "sha256": "98f33f0715a2ee9c6caac68043e1478d8c5fdf976e0e45074a59c7a3f5b98091"
     },
     {
       "path": "frontend/landing/3q2of4/index_m.html",
-      "sizeBytes": 96801,
-      "sha256": "4996fae98ccc9f7590fc86808730a99c2e8f3d21f0fae2eb253bce6d0beab375"
+      "sizeBytes": 97968,
+      "sha256": "4a37065efb08d38416e9e36a36a57f0ab078ad0dfbc333be5ce1baed7c97f0cd"
     },
     {
       "path": "frontend/modules/3q2of4/343400000000000001/visitor_footer_v01/v1.0.0/384197213712158720/page.css",
@@ -3811,24 +3816,69 @@
       "sha256": "db06d9460040c378c127e2f166beb1c29364a7e5839312590f64a4d5cb097a39"
     },
     {
+      "path": "manual/企业网络培训平台使用手册.docx",
+      "sizeBytes": 19410560,
+      "sha256": "e94b374ec22a009731d89d1e2ed9549242d5f22e2a42010a25cafe546f3c2e0e"
+    },
+    {
       "path": "package/3q2of4-app.zip",
-      "sizeBytes": 8574929,
-      "sha256": "42d9f15e7bb49fb66559c2156aeb9c79636ae3250c55fa1c9420602143a1f584"
+      "sizeBytes": 8583493,
+      "sha256": "a212370a24ed59d2cfa6f9d44c42eb5078f89757b33abb47fd0f9ebbd99775ce"
+    },
+    {
+      "path": "screenshots/01-kfkc-gzt.jpg",
+      "sizeBytes": 135512,
+      "sha256": "8e1f3e6ce7006d0f080d7d7a7e86fa10ffb221375eed27cdea494400cd8d6692"
+    },
+    {
+      "path": "screenshots/01-zjbp-gzt.jpg",
+      "sizeBytes": 134239,
+      "sha256": "43b15968dd22f5f10c2e8f4195635b6c6654e76a720da60be2607741ea5989c0"
+    },
+    {
+      "path": "screenshots/02-bz-gzt.jpg",
+      "sizeBytes": 154252,
+      "sha256": "676bf21a242f4ad818fd953e2d687e36593523975904fdc165bd0cc6e28c4389"
+    },
+    {
+      "path": "screenshots/02-pxgl-gzt.jpg",
+      "sizeBytes": 167125,
+      "sha256": "ddffa0bdf1cdd5f2f12987a8350c7439704cb49da0388bb22311ca6367ebfe29"
+    },
+    {
+      "path": "screenshots/03-kczj-xx.jpg",
+      "sizeBytes": 129566,
+      "sha256": "a19257b271146abff96fb9d08cf686035d22e7c5db3ec91e7b670f4bc84a85dc"
+    },
+    {
+      "path": "screenshots/03-xueyuan-gzt.jpg",
+      "sizeBytes": 178520,
+      "sha256": "4939aebf37f76115ecd7a0908f2b79f84310665c9721a9165cbfaeefdbb2c899"
+    },
+    {
+      "path": "screenshots/04-cq-aqjsc.jpg",
+      "sizeBytes": 142135,
+      "sha256": "c37053f8f934875542fa4856d3d4de9b8df980bb21cd212f0c19b1afe51920a2"
+    },
+    {
+      "path": "screenshots/04-wddangan-list.jpg",
+      "sizeBytes": 146803,
+      "sha256": "1071a769f60f4ce97d82b4bf8399c5d5d83d96992668ad6654a795ed3a1fc9d4"
     },
     {
       "path": "凭证清理报告.json",
-      "sizeBytes": 1008,
-      "sha256": "ea6b985d91471ded0ee86b863629a8e27aa09e77a4dff8970c2f6ca74b591531"
+      "sizeBytes": 1064,
+      "sha256": "a4c03ee879620f9990ec58774a6dbd38622e7265fcabd8a5713989923a922acb"
     },
     {
       "path": "部署说明.md",
-      "sizeBytes": 4472,
-      "sha256": "e5818a965e138fb71ec910d1f030bf8d194b7ccd184cbe4959aef54610049ad0"
+      "sizeBytes": 4247,
+      "sha256": "57048cbf65f921d161ec500a7f9de891a64357071e037cef52b5334f1e69f549"
     },
     {
       "path": "项目信息.json",
-      "sizeBytes": 3396,
-      "sha256": "1970b3ce59a7e27640e6c5a4494e30cc6b1427e56daafa153bd10c6114c09004"
+      "sizeBytes": 3426,
+      "sha256": "da62f0e8a359a2a85cea22e23eb5c0fa6c7d7b9b80b0015ba0018e9e7b0b381b"
     }
   ]
 }
